@@ -1,0 +1,240 @@
+---
+import Default from "@layouts/Default.astro";
+import PoradnikSection from "@components/PoradnikSection.astro";
+import opinie from "@data/opinie.json";
+
+const title = "Montaż klimatyzacji Rembertów – domy i bloki, 888 806 921";
+const description =
+  "Montaż klimatyzacji w Rembertowie: domy z poddaszem, systemy multi-split i mieszkania w niskich blokach. Bezpłatna wycena na miejscu. Zadzwoń: 888 806 921.";
+const keywords =
+  "montaż klimatyzacji Rembertów, klimatyzacja Rembertów, klimatyzacja do domu Rembertów, klimatyzacja poddasze Rembertów, multi-split Rembertów";
+const canonical = "https://montazklimatyzacjiwarszawa.pl/montaz-klimatyzacji-rembertow";
+
+const faq = [
+  {
+    q: "Czy na montaż klimatyzacji w domu potrzebne jest pozwolenie?",
+    a: "Nie. W domu jednorodzinnym nie trzeba pozwolenia na budowę, zgłoszenia ani zgody wspólnoty. Jednostkę zewnętrzną stawiamy na gruncie przy budynku, wieszamy na elewacji albo pod okapem dachu.",
+  },
+  {
+    q: "Jak umówić montaż klimatyzacji w Rembertowie?",
+    a: "Zadzwoń pod numer 888 806 921. Ustalimy, ile pokoi ma być chłodzonych i gdzie może stanąć jednostka zewnętrzna, a potem podamy termin.",
+  },
+  {
+    q: "Ile jednostek wewnętrznych potrzeba do domu?",
+    a: "To zależy od rozkładu pomieszczeń. Często są to dwie jednostki, w salonie i w sypialni, albo trzy, gdy dochodzi druga sypialnia. Jedna jednostka zewnętrzna multi-split obsługuje do pięciu wewnętrznych.",
+  },
+  {
+    q: "Czy da się dołożyć kolejny pokój po kilku latach?",
+    a: "Tak, jeśli jednostka zewnętrzna ma wolne przyłącze. Dlatego przy pierwszym montażu można wybrać model z zapasem, na przykład na cztery pomieszczenia, i na początek podłączyć dwa.",
+  },
+  {
+    q: "Czy klimatyzator ogrzeje dom zimą?",
+    a: "Jesienią i wiosną tak. Modele standardowe grzeją sprawnie do około -15°C, więc na największe mrozy dom powinien mieć drugie źródło ciepła.",
+  },
+];
+
+const avgRating = (opinie.reduce((sum, o) => sum + o.ocena, 0) / opinie.length).toFixed(1);
+
+const ratingSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWorkSeries",
+  "name": "Montaż klimatyzacji Rembertów",
+  "url": canonical,
+  "description": description,
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": avgRating,
+    "bestRating": "5",
+    "ratingCount": opinie.length,
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faq.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a },
+  })),
+};
+---
+
+<Default
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical={canonical}
+>
+  <Fragment slot="head">
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <link rel="preload" href="/img/balwanek.webp" as="image" />
+  </Fragment>
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ratingSchema)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-circle-small"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Strona główna</a> › <a href="/klimatyzacja-warszawa">Klimatyzacja Warszawa</a> › <strong>Rembertów</strong>
+        </nav>
+        <h1>Montaż klimatyzacji <span>Rembertów</span> – domy i niskie bloki</h1>
+        <p>
+          W Rembertowie przeważają domy jednorodzinne i niska zabudowa. Latem najbardziej nagrzewają się sypialnie na poddaszu, bo ciepło wchodzi do nich przez dach. Montujemy pojedyncze klimatyzatory i systemy na kilka pokoi.
+        </p>
+        <div class="hero-cta-row">
+          <a href="tel:+48888806921" class="cta-primary">Zadzwoń: 888 806 921</a>
+          <a href="/#klimatyzatory" class="cta-outline">Zobacz klimatyzatory</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrapper">
+          <div class="hero-image-inner">
+            <div class="hero-snow">
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+            </div>
+            <img src="/img/balwanek.webp" alt="Montaż klimatyzacji Rembertów – Proklima" width="600" height="336" fetchpriority="high" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Poddasze -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Poddasze użytkowe – najcieplejsze piętro w domu</h2>
+      <p>
+        Dach w upalny dzień nagrzewa się do 60–70°C i oddaje to ciepło pokojom pod skosami. Parter bywa wtedy znośny, a w sypialni na górze nie da się spać.
+      </p>
+      <p>
+        Skosy zostawiają mało miejsca na ścianie, więc jednostkę wewnętrzną wieszamy na ściance kolankowej albo montujemy klimatyzator sufitowy. Moc dobieramy z zapasem 30–50% ponad to, co wystarczyłoby dla pokoju o tym samym metrażu na parterze. Powód jest jeden: przez dach wchodzi dużo więcej ciepła niż przez ściany.
+      </p>
+    </div>
+  </section>
+
+  <!-- Multi-split -->
+  <section class="content-section content-alt">
+    <div class="container">
+      <h2>Kilka pokoi i jedna jednostka zewnętrzna</h2>
+      <p>
+        Osobny klimatyzator w każdym pokoju oznacza osobną jednostkę zewnętrzną dla każdego z nich. Przy trzech pokojach na elewacji wiszą trzy urządzenia. W systemie multi-split jednostka zewnętrzna jest jedna i obsługuje do pięciu wewnętrznych. Każda z nich działa niezależnie od pozostałych.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="icon">2+1</div>
+          <h3>Salon i sypialnia</h3>
+          <p>Dwie jednostki wewnętrzne i jedna zewnętrzna. Kolejne pokoje można dołączyć później, jeśli urządzenie ma wolne przyłącza.</p>
+        </div>
+        <div class="info-box">
+          <div class="icon">3+1</div>
+          <h3>Salon i dwie sypialnie</h3>
+          <p>Zestaw na pomieszczenia, w których domownicy spędzają najwięcej czasu.</p>
+        </div>
+        <div class="info-box">
+          <div class="icon">5+1</div>
+          <h3>Cały dom</h3>
+          <p>Salon, sypialnie i gabinet. W każdym pomieszczeniu można ustawić inną temperaturę albo wyłączyć chłodzenie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jednostka zewnętrzna -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Gdzie postawić jednostkę zewnętrzną przy domu</h2>
+      <p>
+        Najlepiej przy ścianie północnej lub wschodniej. Pada tam mniej słońca, więc urządzenie chłodzi sprawniej. Jednostkę stawiamy na konsoli betonowej albo na wspornikach, 20–30 cm nad ziemią, i zostawiamy 30 cm odstępu od ściany, żeby powietrze miało swobodny przepływ.
+      </p>
+      <p>
+        Jednostka zewnętrzna pracuje z głośnością 45–52 dB, czyli na poziomie cichej rozmowy. Kilka metrów dalej jest wyraźnie ciszej, dlatego ustawiamy ją z dala od okien sypialni, także tych u sąsiada.
+      </p>
+    </div>
+  </section>
+
+  <!-- Grzanie -->
+  <section class="content-section content-alt">
+    <div class="container">
+      <h2>Klimatyzator, który grzeje jesienią i wiosną</h2>
+      <p>
+        Klimatyzator działa też jako pompa ciepła. Pobiera ciepło z powietrza na zewnątrz i oddaje je w pokoju. Z 1 kWh prądu daje 3–4 kWh ciepła, a grzejnik elektryczny z tej samej ilości prądu daje 1 kWh.
+      </p>
+      <p>
+        W chłodne miesiące przed sezonem grzewczym i po nim można więc ogrzać pokój bez uruchamiania kotła. Im większy mróz, tym sprawność niższa. Modele standardowe grzeją do około -15°C.
+      </p>
+    </div>
+  </section>
+
+  <!-- Osiedla -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Dojazd i osiedla, na których montujemy</h2>
+      <p>
+        Pracujemy w Starym i Nowym Rembertowie oraz na Kawęczynie i Wygodzie. W mieszkaniach w niskich blokach jednostkę zewnętrzną stawiamy na balkonie, a wniosek do zarządcy budynku przygotowujemy za właściciela.
+      </p>
+      <p>
+        <strong>Zadzwoń: 888 806 921</strong> i umów montaż klimatyzacji w Rembertowie. Dojazd jest wliczony w cenę montażu.
+      </p>
+
+      <!-- nearby-links -->
+      <p>
+        W sąsiednich dzielnicach wykonujemy <a href="/montaz-klimatyzacji-wesola">montaż klimatyzacji w Wesołej</a> oraz <a href="/montaz-klimatyzacji-targowek">montaż klimatyzacji na Targówku</a>.
+      </p>
+    </div>
+  </section>
+
+  <PoradnikSection slugs={["ile-kosztuje-montaz-klimatyzacji","jak-wybrac-klimatyzator"]} />
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Najczęstsze pytania – montaż klimatyzacji Rembertów</h2>
+
+      {faq.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA Bottom -->
+  <section class="cta-bottom">
+    <div class="container">
+      <h2>Bezpłatna wycena montażu w Rembertowie</h2>
+      <p>Obejrzymy dom lub mieszkanie i doradzimy, ile jednostek i jaką moc wybrać.</p>
+      <a href="tel:+48888806921" class="btn-white">888 806 921</a>
+    </div>
+  </section>
+
+</Default>

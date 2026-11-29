@@ -16,5 +16,17 @@
     "miejsce": "Wesoła",
     "anchor": "montaż klimatyzacji w Wesołej",
     "preferencje_kart": []
+  },
+  "montaz-klimatyzacji-ursynow": {
+    "usluga": "montaz",
+    "miejsce": "Ursynów",
+    "anchor": "montaż klimatyzacji na Ursynowie",
+    "preferencje_kart": []
+  },
+  "montaz-klimatyzacji-rembertow": {
+    "usluga": "montaz",
+    "miejsce": "Rembertów",
+    "anchor": "montaż klimatyzacji w Rembertowie",
+    "preferencje_kart": []
   }
 }

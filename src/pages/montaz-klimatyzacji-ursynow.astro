@@ -1,0 +1,261 @@
+---
+import Default from "@layouts/Default.astro";
+import PoradnikSection from "@components/PoradnikSection.astro";
+import opinie from "@data/opinie.json";
+
+const title = "Montaż klimatyzacji Ursynów – wycena tel. 888 806 921";
+const description =
+  "Montaż klimatyzacji na Ursynowie: bloki z wielkiej płyty, nowsze budynki wspólnot i domy. Przygotowujemy wniosek do spółdzielni. Zadzwoń: 888 806 921.";
+const keywords =
+  "montaż klimatyzacji Ursynów, klimatyzacja Ursynów, klimatyzacja w bloku Ursynów, klimatyzator do mieszkania Ursynów, multi-split dom Ursynów";
+const canonical = "https://montazklimatyzacjiwarszawa.pl/montaz-klimatyzacji-ursynow";
+
+const faq = [
+  {
+    q: "Jak umówić montaż klimatyzacji na Ursynowie?",
+    a: "Zadzwoń pod numer 888 806 921. Zapytamy o metraż pokoju, piętro i miejsce na jednostkę zewnętrzną, a potem zaproponujemy urządzenie i termin.",
+  },
+  {
+    q: "Czy na montaż klimatyzacji w bloku potrzebna jest zgoda spółdzielni?",
+    a: "Tak, jeśli jednostka zewnętrzna ma wisieć na elewacji albo stać na balkonie. Spółdzielnia lub wspólnota chce wiedzieć, gdzie stanie urządzenie, dokąd popłyną skropliny i którędy pójdą rury. Te informacje zbieramy w jednym wniosku i dajemy go do podpisu.",
+  },
+  {
+    q: "Czy przewiert osłabi ścianę z wielkiej płyty?",
+    a: "Nie. Otwór ma 65 mm średnicy i nie wpływa na nośność ściany. Trzeba tylko ominąć zbrojenie, dlatego przed wierceniem sprawdzamy jego położenie detektorem metali.",
+  },
+  {
+    q: "Gdzie montuje się jednostkę zewnętrzną na wysokim piętrze?",
+    a: "Na balkonie, na uchwycie podłogowym lub ściennym, albo na elewacji tuż przy oknie. Pracujemy od środka mieszkania. Podkładki antywibracyjne sprawiają, że drgania nie przechodzą na konstrukcję budynku.",
+  },
+  {
+    q: "Czy jeden klimatyzator schłodzi całe mieszkanie?",
+    a: "Schłodzi pokój, w którym wisi, i częściowo pomieszczenia otwarte na ten pokój. Sypialnia za zamkniętymi drzwiami potrzebuje własnej jednostki wewnętrznej. Dwie lub trzy jednostki wewnętrzne mogą pracować z jedną zewnętrzną.",
+  },
+];
+
+const avgRating = (opinie.reduce((sum, o) => sum + o.ocena, 0) / opinie.length).toFixed(1);
+
+const ratingSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWorkSeries",
+  "name": "Montaż klimatyzacji Ursynów",
+  "url": canonical,
+  "description": description,
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": avgRating,
+    "bestRating": "5",
+    "ratingCount": opinie.length,
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faq.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a },
+  })),
+};
+---
+
+<Default
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical={canonical}
+>
+  <Fragment slot="head">
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <link rel="preload" href="/img/balwanek.webp" as="image" />
+  </Fragment>
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ratingSchema)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-circle-small"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Strona główna</a> › <a href="/klimatyzacja-warszawa">Klimatyzacja Warszawa</a> › <strong>Ursynów</strong>
+        </nav>
+        <h1>Montaż klimatyzacji <span>Ursynów</span> – bloki i nowe osiedla</h1>
+        <p>
+          Na Ursynowie montujemy klimatyzatory w trzech rodzajach budynków: w blokach z wielkiej płyty, w nowszych budynkach wspólnot i w domach. W każdym z nich inaczej wygląda przewiert, miejsce na jednostkę zewnętrzną i formalności. Robimy to podczas jednej wizyty.
+        </p>
+        <div class="hero-cta-row">
+          <a href="tel:+48888806921" class="cta-primary">Zadzwoń: 888 806 921</a>
+          <a href="/#klimatyzatory" class="cta-outline">Zobacz klimatyzatory</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrapper">
+          <div class="hero-image-inner">
+            <div class="hero-snow">
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+            </div>
+            <img src="/img/balwanek.webp" alt="Montaż klimatyzacji Ursynów – Proklima" width="600" height="336" fetchpriority="high" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wielka płyta -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Blok z wielkiej płyty – przewiert przez ścianę z prefabrykatu</h2>
+      <p>
+        Ściana zewnętrzna takiego bloku to betonowa płyta ze zbrojeniem w środku. Rury łączące jednostkę wewnętrzną z zewnętrzną muszą przez nią przejść, więc wszystko zaczyna się od wyboru miejsca na otwór.
+      </p>
+      <p>
+        Najpierw sprawdzamy detektorem metali, gdzie biegną pręty. Jeśli wiertło trafi w zbrojenie, otwór trzeba robić od nowa w innym miejscu. Wiercimy koronką diamentową o średnicy 65 mm. Gotowy otwór uszczelniamy pianką i zakrywamy rozetą po obu stronach ściany.
+      </p>
+      <p>
+        Przed wierceniem zabezpieczamy podłogę folią, a po pracy sprzątamy.
+      </p>
+    </div>
+  </section>
+
+  <!-- Zgoda spółdzielni -->
+  <section class="content-section content-alt">
+    <div class="container">
+      <h2>Zgoda spółdzielni lub wspólnoty – trzy rzeczy we wniosku</h2>
+      <p>
+        Zarządca budynku pyta zwykle o to samo. Odpowiedzi zbieramy w jednym piśmie i dajemy je do podpisu właścicielowi mieszkania.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="icon">1</div>
+          <h3>Miejsce jednostki zewnętrznej</h3>
+          <p>Rysunek elewacji z zaznaczonym urządzeniem. Najczęściej jest to balkon albo ściana przy oknie kuchni.</p>
+        </div>
+        <div class="info-box">
+          <div class="icon">2</div>
+          <h3>Odprowadzenie skroplin</h3>
+          <p>Woda z klimatyzatora nie może kapać na chodnik ani na balkon piętro niżej. Prowadzimy ją do kanalizacji albo do zbiornika.</p>
+        </div>
+        <div class="info-box">
+          <div class="icon">3</div>
+          <h3>Trasa rur i przewodu</h3>
+          <p>Opis, którędy pójdzie instalacja. Na zewnątrz układamy ją w korytach PVC w kolorze elewacji.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nowsze budynki -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Nowsze budynki – duże okna i gotowe miejsca na instalację</h2>
+      <p>
+        Część nowszych budynków ma przygotowane miejsce pod klimatyzację: szacht techniczny, otwór w elewacji albo osobny obwód elektryczny. Jeśli tak jest, montaż trwa krócej, bo odpada wiercenie i prowadzenie nowego przewodu od rozdzielni.
+      </p>
+      <p>
+        Więcej uwagi wymaga dobór mocy. Duże okna od południa lub zachodu mocno nagrzewają salon i przelicznik 100 W na metr kwadratowy bywa wtedy za niski. Do takiego mieszkania dobieramy urządzenie osobno, biorąc pod uwagę nasłonecznienie i to, czy okna mają zewnętrzne rolety.
+      </p>
+      <p>
+        Klimatyzator podłączamy do osobnego obwodu z zabezpieczeniem 16 A, żeby nie dzielił linii z lodówką ani pralką.
+      </p>
+    </div>
+  </section>
+
+  <!-- Domy -->
+  <section class="content-section content-alt">
+    <div class="container">
+      <h2>Dom – jedna jednostka zewnętrzna na kilka pokoi</h2>
+      <p>
+        W domu rzadko chodzi o jeden pokój. Gdyby każdy klimatyzator miał własną jednostkę zewnętrzną, na elewacji wisiałyby trzy albo cztery urządzenia. System multi-split ma jedną jednostkę zewnętrzną, która obsługuje do pięciu wewnętrznych, a każda z nich włącza się osobno.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="icon">A</div>
+          <h3>Jednostka na gruncie</h3>
+          <p>Stawiamy ją przy ścianie domu, na konsoli lub wspornikach, 20–30 cm nad ziemią. Zimą śnieg nie zasypuje wtedy wymiennika.</p>
+        </div>
+        <div class="info-box">
+          <div class="icon">B</div>
+          <h3>Rury w bruzdach</h3>
+          <p>Podczas remontu prowadzimy instalację w ścianach. Po tynkowaniu nie widać jej wcale.</p>
+        </div>
+        <div class="info-box">
+          <div class="icon">C</div>
+          <h3>Rury w korytach</h3>
+          <p>W wykończonym domu układamy je po elewacji, w korytach dobranych do koloru ściany. Ściany wewnątrz zostają nietknięte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Osiedla -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Na których osiedlach Ursynowa montujemy</h2>
+      <p>
+        Jeździmy do bloków na Stokłosach, Jarach, Imielinie i Natolinie, do budynków na Kabatach oraz do domów w Pyrach, Dąbrówce, Grabowie i Jeziorkach.
+      </p>
+      <p>
+        <strong>Zadzwoń: 888 806 921</strong> i umów montaż klimatyzacji na Ursynowie. Dojazd jest wliczony w cenę montażu.
+      </p>
+
+      <!-- nearby-links -->
+      <p>
+        Zlecenia przyjmujemy także z dzielnicy położonej na północ od Ursynowa. Opisuje je strona <a href="/montaz-klimatyzacji-mokotow">montaż klimatyzacji na Mokotowie</a>.
+      </p>
+    </div>
+  </section>
+
+  <PoradnikSection slugs={["ile-kosztuje-montaz-klimatyzacji","jak-wybrac-klimatyzator"]} />
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Najczęstsze pytania – montaż klimatyzacji Ursynów</h2>
+
+      {faq.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA Bottom -->
+  <section class="cta-bottom">
+    <div class="container">
+      <h2>Bezpłatna wycena montażu na Ursynowie</h2>
+      <p>Obejrzymy mieszkanie lub dom, wskażemy miejsce na obie jednostki i pomożemy z wnioskiem do zarządcy budynku.</p>
+      <a href="tel:+48888806921" class="btn-white">888 806 921</a>
+    </div>
+  </section>
+
+</Default>

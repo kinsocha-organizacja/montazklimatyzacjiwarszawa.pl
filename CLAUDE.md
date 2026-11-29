@@ -27,16 +27,13 @@ Reguły przeniesione z projektu udraznianiekanalizacji.eu i dostosowane do temat
 
 1. **Plik .astro** w `src/pages/`, wzorowany 1:1 na stronie wskazanej przez właściciela (struktura HTML, klasy, tagi), layout `src/layouts/Default.astro`. Nie mieszać konwencji z innych podstron.
 
-2. **Zdjęcia** – od razu po napisaniu pliku .astro, bez czekania na pytanie:
-   - utworzyć folder `public/img/[slug-bez-myslnikow-bez-polskich-znakow]/`
-   - skopiować 6 zdjęć `public/img/realizacja-1.webp` … `realizacja-6.webp` z nowymi nazwami SEO zgodnymi z tematyką sluga (patrz 8b)
-   - zdjęć nie przerabiać (bez rozmycia, filtrów, znaków wodnych); wolno tylko przyciąć i zapisać jako `.webp`
+2. **Zdjęcia** – tylko gdy strona-wzór wyświetla zdjęcia poza hero (stan 30.11.2026: wzór Wesoła pokazuje wyłącznie `/img/balwanek.webp` w hero, więc nowe strony nie potrzebują dodatkowych plików). Jeśli wzór ma galerię: folder `public/img/[slug-bez-myslnikow-bez-polskich-znakow]/`, nazwy SEO zgodne z tematyką sluga (patrz 8b). Zdjęć nie przerabiać (bez rozmycia, filtrów, znaków wodnych); wolno tylko przyciąć i zapisać jako `.webp`.
 
 3. **Navbar** – link w menu „Dzielnice” w `src/components/Navbar.astro`, potem `node scripts/sync-navbar.cjs` (aktualizuje strony `.html` w `public/`). Od razu, bez czekania na pytanie.
 
 4. **Lista dzielnic** – link na `src/pages/klimatyzacja-warszawa.astro`.
 
-5. **FAQ** – sekcja `<h2>` z pytaniami o temat i miejsce strony, min. 4–5 pytań w `<details><summary>`, PRZED końcowym CTA. Pytania unikalne dla danej strony.
+5. **FAQ** – sekcja `<h2>` z pytaniami o temat i miejsce strony, min. 4–5 pytań w formie ze wzoru (`<div class="faq-item">` z pytaniem w `<h3>`), PRZED końcowym CTA. Pytania i odpowiedzi trzymać w tablicy `faq` we frontmatterze i z niej generować zarówno HTML, jak i JSON-LD (wzór: `src/pages/montaz-klimatyzacji-ursynow.astro`). Pytania unikalne dla danej strony.
 
 6. **Schema JSON-LD**:
    - gwiazdki w Google: `CreativeWorkSeries` + `aggregateRating` (nie `LocalBusiness` – nie wyświetla gwiazdek); istniejących stron ze schematem `Service` nie zmieniać bez polecenia
@@ -71,7 +68,7 @@ Reguły przeniesione z projektu udraznianiekanalizacji.eu i dostosowane do temat
    - navbarze
    - sekcji z linkami do pobliskich dzielnic i miast – maks. 4 linki (na `index` i `/klimatyzacja-warszawa` może być więcej)
 
-   Osiedla leżące w dzielnicy ze sluga (np. Stara Miłosna na stronie Wesołej) wolno wymienić, o ile osiedle nie ma własnej podstrony. Nie pisać zdań łączących jednostkę nadrzędną z podrzędną („X to osiedle na Y”).
+   Osiedla leżące w dzielnicy ze sluga (np. Stara Miłosna na stronie Wesołej) wolno wymienić, o ile osiedle nie ma własnej podstrony. Osiedla podawać wyłącznie odmienione i w zdaniu („na Stokłosach i Kabatach”), nigdy w mianowniku, na liście ani w nagłówku. Nie pisać zdań łączących jednostkę nadrzędną z podrzędną („X to osiedle na Y”).
 
 8. **Nie obiecywać usług, których firma nie robi.** Zakres: montaż klimatyzacji, serwis, przeglądy; marki Rotenso, Daikin, Samsung, Gree, Haier. Model pracy: jedna wizyta – w opisie pierwszego kroku montażu nigdy słowo „pomiar”.
 

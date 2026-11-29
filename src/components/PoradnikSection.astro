@@ -28,7 +28,7 @@ const formatter = new Intl.DateTimeFormat("pl-PL", {
     <div class="poradnik-header">
       <span class="section-badge">Poradnik</span>
       <h2>Artykuły o <span>klimatyzacji</span></h2>
-      <p>Praktyczne porady — jak wybrać klimatyzator, ile kosztuje montaż i kiedy warto zrobić serwis.</p>
+      {!slugs && <p>Praktyczne porady — jak wybrać klimatyzator, ile kosztuje montaż i kiedy warto zrobić serwis.</p>}
     </div>
 
     <div class="poradnik-grid">

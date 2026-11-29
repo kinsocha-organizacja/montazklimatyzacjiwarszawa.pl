@@ -1,1 +1,33 @@
-{}
+{
+  "montaz-klimatyzacji-mokotow": {
+    "cele": [
+      "montaz-klimatyzacji-ursynow"
+    ],
+    "zdanie": "Pracujemy też po sąsiedzku, na południe od Mokotowa: zobacz {a}."
+  },
+  "montaz-klimatyzacji-ursynow": {
+    "cele": [
+      "montaz-klimatyzacji-mokotow"
+    ],
+    "zdanie": "Zlecenia przyjmujemy także z dzielnicy położonej na północ od Ursynowa. Opisuje je strona {a}."
+  },
+  "montaz-klimatyzacji-rembertow": {
+    "cele": [
+      "montaz-klimatyzacji-wesola",
+      "montaz-klimatyzacji-targowek"
+    ],
+    "zdanie": "W sąsiednich dzielnicach wykonujemy {a} oraz {b}."
+  },
+  "montaz-klimatyzacji-wesola": {
+    "cele": [
+      "montaz-klimatyzacji-rembertow"
+    ],
+    "zdanie": "Niedaleko stąd wykonujemy też {a}."
+  },
+  "montaz-klimatyzacji-targowek": {
+    "cele": [
+      "montaz-klimatyzacji-rembertow"
+    ],
+    "zdanie": "Dla dzielnicy położonej dalej na wschód mamy osobny opis: {a}."
+  }
+}
