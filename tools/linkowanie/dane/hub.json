@@ -1,0 +1,5 @@
+{
+  "_opis": "Link z podstron lokalnych do strony zbiorczej /klimatyzacja-warszawa. Wstawiany po zdaniu o sąsiadach albo po ostatnim akapicie sekcji o okolicy, z markerem <!-- hub-link -->. Każde zdanie inne, anchor odmieniony (np. „montaż klimatyzacji w Warszawie”), nigdy mianownik. Wpis: \"slug\": { \"anchor\": \"...\", \"zdanie\": \"... {link} ...\" }. Komenda: node tools/linkowanie/linkowanie.cjs hub [--apply]",
+  "cel": "klimatyzacja-warszawa",
+  "strony": {}
+}

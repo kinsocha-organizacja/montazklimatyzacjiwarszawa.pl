@@ -1,0 +1,23 @@
+{
+  "ile-kosztuje-montaz-klimatyzacji": {
+    "tytul": "Ile kosztuje montaż klimatyzacji w Warszawie? Cennik 2025",
+    "usluga": "montaz",
+    "miejsce": null,
+    "zrodlo": "brak miejsca (poradnik ogólny)",
+    "potwierdzone": false
+  },
+  "jak-wybrac-klimatyzator": {
+    "tytul": "Jak wybrać klimatyzator do mieszkania? Poradnik krok po kroku",
+    "usluga": "oba",
+    "miejsce": null,
+    "zrodlo": "brak miejsca (poradnik ogólny)",
+    "potwierdzone": false
+  },
+  "serwis-klimatyzacji-kiedy": {
+    "tytul": "Kiedy serwisować klimatyzację? Jak często i co obejmuje przegląd",
+    "usluga": "serwis",
+    "miejsce": null,
+    "zrodlo": "brak miejsca (poradnik ogólny)",
+    "potwierdzone": false
+  }
+}

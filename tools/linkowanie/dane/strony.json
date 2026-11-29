@@ -1,0 +1,20 @@
+{
+  "montaz-klimatyzacji-mokotow": {
+    "usluga": "montaz",
+    "miejsce": "Mokotów",
+    "anchor": "montaż klimatyzacji na Mokotowie",
+    "preferencje_kart": []
+  },
+  "montaz-klimatyzacji-targowek": {
+    "usluga": "montaz",
+    "miejsce": "Targówek",
+    "anchor": "montaż klimatyzacji na Targówku",
+    "preferencje_kart": []
+  },
+  "montaz-klimatyzacji-wesola": {
+    "usluga": "montaz",
+    "miejsce": "Wesoła",
+    "anchor": "montaż klimatyzacji w Wesołej",
+    "preferencje_kart": []
+  }
+}

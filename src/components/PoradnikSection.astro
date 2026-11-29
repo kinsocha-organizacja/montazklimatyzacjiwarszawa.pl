@@ -2,9 +2,19 @@
 import { Picture } from "astro:assets";
 import { getCollection } from "astro:content";
 
-const articles = (await getCollection("blog"))
+interface Props {
+  slugs?: string[];
+}
+
+const { slugs } = Astro.props;
+
+const published = (await getCollection("blog"))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .filter(({ data }) => data.pubDate.valueOf() <= new Date().valueOf());
+
+const articles = slugs
+  ? slugs.map((s) => published.find((a) => a.slug === s)).filter((a) => a !== undefined)
+  : published;
 
 const formatter = new Intl.DateTimeFormat("pl-PL", {
   day: "2-digit",

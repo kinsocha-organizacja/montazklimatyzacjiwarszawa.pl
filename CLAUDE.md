@@ -6,6 +6,225 @@ Strona internetowa firmy świadczącej usługi montażu i serwisu klimatyzacji.
 Domena: montazklimatyzacjiwarszawa.pl
 Język strony: polski
 
+## Gdzie leżą pliki (zmiana nazwy folderu 29.11.2026)
+
+- **Folder projektu**: `C:\Users\lenovo\montazklimatyzacjiwarszawa.pl` (dawniej `montaz-serwis-klimatyzacji.pl`)
+- **Repozytorium**: `kinsocha-organizacja/montazklimatyzacjiwarszawa.pl`, branch `main`
+- **Marka**: Proklima; telefon wyłącznie 888 806 921
+- Stara domena montaz-serwis-klimatyzacji.pl: `stara-domena/.htaccess` (301) i `server-dir` w workflow zostają pod starą nazwą
+
+# Instrukcja tworzenia podstron (od 29.11.2026)
+
+Reguły przeniesione z projektu udraznianiekanalizacji.eu i dostosowane do tematyki klimatyzacji. Trzy rodzaje stron:
+
+| Rodzaj | Gdzie plik | Adres | Wzór |
+|---|---|---|---|
+| Usługowa lokalna (dzielnica, miasto) | `src/pages/<usluga>-<miejsce>.astro` | `/montaz-klimatyzacji-wesola` | strona wskazana w poleceniu, domyślnie `src/pages/montaz-klimatyzacji-wesola.astro` |
+| Usługowa ogólna (bez miejsca w slugu) | `src/pages/<usluga>.astro` | np. `/serwis-klimatyzacji` | strona wskazana w poleceniu |
+| Poradnikowa i realizacja | `src/content/blog/<slug>.mdx` | `/blog/<slug>` | istniejący artykuł w `src/content/blog/` |
+
+## Checklist – obowiązkowe elementy każdej nowej podstrony usługowej
+
+1. **Plik .astro** w `src/pages/`, wzorowany 1:1 na stronie wskazanej przez właściciela (struktura HTML, klasy, tagi), layout `src/layouts/Default.astro`. Nie mieszać konwencji z innych podstron.
+
+2. **Zdjęcia** – od razu po napisaniu pliku .astro, bez czekania na pytanie:
+   - utworzyć folder `public/img/[slug-bez-myslnikow-bez-polskich-znakow]/`
+   - skopiować 6 zdjęć `public/img/realizacja-1.webp` … `realizacja-6.webp` z nowymi nazwami SEO zgodnymi z tematyką sluga (patrz 8b)
+   - zdjęć nie przerabiać (bez rozmycia, filtrów, znaków wodnych); wolno tylko przyciąć i zapisać jako `.webp`
+
+3. **Navbar** – link w menu „Dzielnice” w `src/components/Navbar.astro`, potem `node scripts/sync-navbar.cjs` (aktualizuje strony `.html` w `public/`). Od razu, bez czekania na pytanie.
+
+4. **Lista dzielnic** – link na `src/pages/klimatyzacja-warszawa.astro`.
+
+5. **FAQ** – sekcja `<h2>` z pytaniami o temat i miejsce strony, min. 4–5 pytań w `<details><summary>`, PRZED końcowym CTA. Pytania unikalne dla danej strony.
+
+6. **Schema JSON-LD**:
+   - gwiazdki w Google: `CreativeWorkSeries` + `aggregateRating` (nie `LocalBusiness` – nie wyświetla gwiazdek); istniejących stron ze schematem `Service` nie zmieniać bez polecenia
+   - `FAQPage` przy każdej sekcji FAQ (patrz 16a)
+   - `VideoObject` przy każdym `<video>`
+
+7. **Canonical** – `canonical="https://montazklimatyzacjiwarszawa.pl/<slug>"` przekazany do layoutu; bez ukośnika na końcu i bez `.html`. Layout wstawia canonical tylko wtedy, gdy dostanie ten prop.
+
+8. **Cennik** – w `src/data/` nie ma plików cennika. Nie dodawać bloku z cenami ani przedziałów cenowych bez polecenia.
+
+9. **Style** – `public/css/style-index.css`; paleta zamknięta, layout w CSS, nie w `style="..."`. Navbar jest fixed (~80 px), główny kontener ma `padding-top: 6rem` lub więcej.
+
+10. **Długości** – slug ≤ 40 znaków, title 50–60 znaków, H1 20–70 znaków. Sprawdzić narzędziem `node tools/tytuly/tytuly.cjs sprawdz` (patrz „System title, H1 i slug”) i wpisać wynik w podsumowaniu.
+
+11. **Kontrola po zbudowaniu** (`npm run build`):
+    - canonical jest w `dist/<slug>.html` i wskazuje własny adres
+    - `grep -rhoE 'href="/[^"]+/"' dist --include=*.html` → 0 wyników
+    - `grep -rhoE 'href="/[^"]*\.html"' dist --include=*.html` → 0 wyników poza celowymi stronami produktowymi z `public/`
+    - każdy plik zdjęcia użyty na stronie istnieje w `dist`
+    - grep po numerach i domenach innych marek → 0 wyników (patrz „Rozdzielenie marek”)
+
+12. **Podgląd** – `npm run dev` i otworzyć w Chrome dokładny adres nowej strony; adres podać w podsumowaniu.
+
+## Zasady treści
+
+7. **Tylko nazwa ze sluga w treści** – jeśli slug zawiera nazwę dzielnicy lub miasta (np. `/montaz-klimatyzacji-mokotow`), w treści używać wyłącznie tej nazwy. Nie wymieniać innych dzielnic ani miast.
+
+   Niedozwolone (dla `/montaz-klimatyzacji-mokotow`):
+   > Montujemy również na Ursynowie i w Wilanowie.
+
+   Wyjątki – inne nazwy dzielnic i miast mogą pojawić się TYLKO w:
+   - navbarze
+   - sekcji z linkami do pobliskich dzielnic i miast – maks. 4 linki (na `index` i `/klimatyzacja-warszawa` może być więcej)
+
+   Osiedla leżące w dzielnicy ze sluga (np. Stara Miłosna na stronie Wesołej) wolno wymienić, o ile osiedle nie ma własnej podstrony. Nie pisać zdań łączących jednostkę nadrzędną z podrzędną („X to osiedle na Y”).
+
+8. **Nie obiecywać usług, których firma nie robi.** Zakres: montaż klimatyzacji, serwis, przeglądy; marki Rotenso, Daikin, Samsung, Gree, Haier. Model pracy: jedna wizyta – w opisie pierwszego kroku montażu nigdy słowo „pomiar”.
+
+8a. **Rozdzielność tematyczna slug → treść** – każda podstrona walczy o JEDNĄ frazę. Słowa w `<title>`, H1, H2, H3 i w pytaniach FAQ muszą odpowiadać tematyce sluga:
+
+   - **Slug z „montaz”** (np. `/montaz-klimatyzacji-wesola`) → w title, H1, H2, H3 i pytaniach FAQ NIE używać słów usługi serwisowej: `serwis`, `przegląd`, `czyszczenie`, `odgrzybianie`, `naprawa`, `nabijanie`, `uzupełnienie czynnika`.
+   - **Slug z „serwis” / „przeglad” / „czyszczenie” / „naprawa”** → w title, H1, H2, H3 i pytaniach FAQ NIE używać słów `montaż`, `instalacja klimatyzacji`, `montażysta`.
+   - W akapicie wolno wspomnieć drugą usługę jednym zdaniem z linkiem do jej podstrony (np. przy gwarancji uzależnionej od przeglądów).
+
+   **Dlaczego:** jeśli strona o montażu zbiera nagłówki o serwisie, Google łączy ją z frazą „serwis klimatyzacji” i podstrona serwisowa traci pozycję. Działa to w obie strony.
+
+8b. **Nazwy plików zdjęć i atrybuty `alt` zgodne z tematyką sluga**:
+   - slug z „montaz” → `montaz-klimatyzacji-wesola.webp`, `jednostka-zewnetrzna-klimatyzacji.webp`, `klimatyzator-scienny-salon.webp`; zakaz `serwis-*`, `czyszczenie-*`, `odgrzybianie-*`
+   - slug serwisowy → `serwis-klimatyzacji-*.webp`, `czyszczenie-klimatyzatora.webp`, `przeglad-klimatyzacji.webp`; zakaz `montaz-*`
+
+8c. **Na stronach ogólnych (bez miejsca w slugu) i w artykułach nie wymieniać nazw dzielnic ani miast, które są slugami podstron.** Pisać „działamy w Warszawie i okolicach”. Wyjątek: lista dzielnic na `/klimatyzacja-warszawa` i `index` oraz jedno wskazanie miejsca zlecenia w realizacji (z linkiem do podstrony tej dzielnicy).
+
+8d. **Opinie inline w pliku `.astro`** – autor „Pan/Pani Imię Nazwisko” bez lokalizacji; zero nazw dzielnic i miast z innych podstron; zero kwot w zł.
+
+9. **Wzorzec z polecenia** – gdy właściciel wskazuje konkretną stronę jako wzór, trzymać się TYLKO jej.
+
+## Opinie
+
+10. Opinie wyświetlane na stronie są w `src/data/opinie.json` (sekcja `OpinionsSection` i `/opinie`). Nowe dodawać na początek pliku. Pola: `imie`, `lokalizacja`, `tekst`, `data` (YYYY-MM-DD), `godzina` (HH:MM, nieokrągła), `ocena`, `inicjaly`, `kolor`. Kolekcja `src/content/reviews/` istnieje, ale żadna strona jej nie wczytuje (stan 29.11.2026).
+
+11. Tekst opinii:
+    - różna długość (2–10 zdań), niejednorodny styl
+    - „polecam” tylko w ok. 2/3 opinii
+    - daty konkretne, malejąco, odstępy losowe co 1–3 dni; nigdy „wczoraj”, „tydzień temu”
+    - nazwisko autora i treść opinii tylko RAZ w całym serwisie – przed dodaniem grep po nazwisku i pierwszym zdaniu w `src/pages/`, `src/data/opinie.json` i `src/content/reviews/`
+    - bez slangu („ściema”, „kit”, „lipa”, „kolesie”, „gość” o montażyście)
+    - temat zgodny ze stroną: na stronach montażu opinie o montażu (czas pracy, prowadzenie instalacji, porządek po robocie, dobór mocy), na stronach serwisowych o przeglądzie lub naprawie
+    - bez kwot w zł w opiniach inline
+
+## Techniki featured snippet / rich snippet
+
+Przy każdej nowej podstronie usługowej zastosować co najmniej jedną (najlepiej kilka):
+
+13. **Numer w H1**, opakowany w `<strong>` – tylko jeśli H1 mieści się w 70 znakach:
+    ```html
+    <h1><strong>Montaż klimatyzacji Wesoła 888 806 921</strong></h1>
+    ```
+
+14. **Numer w H2 jako link `tel:`**:
+    ```html
+    <h2>Montaż klimatyzacji Wesoła <a href="tel:+48888806921">888 806 921</a></h2>
+    ```
+
+15. **Numer w akapicie z wezwaniem**:
+    ```html
+    <p><strong>Zadzwoń: 888 806 921</strong> i umów montaż klimatyzacji w Wesołej.</p>
+    ```
+
+16. **Numer w odpowiedzi FAQPage JSON-LD**:
+    ```json
+    {
+      "@type": "Question",
+      "name": "Jak umówić montaż klimatyzacji?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zadzwoń pod numer 888 806 921. Ustalimy termin i dobierzemy urządzenie do pomieszczenia."
+      }
+    }
+    ```
+
+16a. **FAQPage JSON-LD obowiązkowe przy każdej sekcji FAQ**:
+    ```html
+    <script type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Treść pytania?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Treść odpowiedzi. Zadzwoń pod numer 888 806 921."
+          }
+        }
+      ]
+    }
+    </script>
+    ```
+    - w `<Fragment slot="head">` albo tuż przed sekcją FAQ
+    - `text`: czysty tekst bez HTML, numer 888 806 921 przynajmniej w jednej odpowiedzi
+    - pytania w JSON-LD identyczne z pytaniami w HTML
+
+W artykułach `/blog/` telefonu NIE wstawiać do H1.
+
+## Podstrona poradnikowa i realizacja (`/blog/`)
+
+20. **Plik** `src/content/blog/<slug>.mdx`. Wszystkie pola frontmatter są wymagane przez `src/content/config.ts`: `title`, `description` (maks. 220 znaków), `pubDate`, `author`, `keywords` (maks. 200 znaków), `articleHeadline`, `articleDescription`, `hero`, `heroTitle`, `heroCaption`, `heroLead`, `heroAlt`, `readingTime`, `category`; opcjonalnie `updatedDate`.
+
+21. **`pubDate`** – losowa, nieokrągła godzina (np. `14:37:22`), nigdy `10:00:00`. Data nie może być późniejsza niż chwila builda – szablon odfiltrowuje takie artykuły i strona się nie zbuduje.
+
+22. **Zdjęcie hero** – `src/assets/images/blog/<slug>/hero.webp`, 1200 × 675 px (16:9), jakość ok. 90. Hero nie powtarza się w treści artykułu. Nie rysować schematów i nie podstawiać cudzych grafik bez polecenia.
+
+23. **Slug** = sama fraza problemu, 2–5 słów, bez dzielnicy w mianowniku, bez daty. **Title** 50–60 znaków, **H1** (`heroTitle`) 20–70 znaków.
+
+24. **Artykuł nie konkuruje z podstroną usługową.** Tytuł i H1 opisują PROBLEM („Klimatyzator kapie do pokoju – skąd bierze się woda”), nie frazę usługową z miejscem („montaż klimatyzacji Mokotów”). Dzielnica zlecenia tylko w treści, raz, z linkiem do jej podstrony.
+
+25. **Realizacja = relacja z jednego zlecenia**, nie poradnik. Kolejność: co zgłosił klient → jak dobrano urządzenie i miejsce montażu albo jak ustalono przyczynę usterki → jak wykonano pracę. Jeśli na przebieg wpłynął rodzaj budynku lub piętro (blok z zakazem wieszania jednostki na elewacji, ostatnie piętro, dom z poddaszem), wyjaśnić, na czym ten wpływ polegał. Wątki poboczne zostają poboczne.
+
+26. **Linkowanie realizacji – dwukierunkowo:**
+    - z artykułu: link w leadzie do podstrony dzielnicy lub miasta zlecenia (anchor odmieniony)
+    - ze strony tej dzielnicy: link do artykułu
+    - artykuł bez pasującej podstrony lokalnej linkuje do `/`
+    - bez zdań meta dopisanych dla linku („ten przypadek dopisaliśmy do zestawienia…”)
+
+27. **Szablon `src/pages/blog/[...slug].astro`** bierze canonical ze sluga, a pola schematu `Article` z `post.data`. Po każdej edycji szablonu sprawdzić w zbudowanym HTML dwóch RÓŻNYCH artykułów, czy canonical i pola schema się różnią. Żadnych wartości wpisanych na sztywno.
+
+28. **Wideo** – każdy `<video>` ma `preload="none"`, `poster` (webp), `playsinline` i blok JSON-LD `VideoObject`; plik H.264, nazwa SEO.
+
+## Zasady pisania tekstów
+
+30. Przed pisaniem JAKIEGOKOLWIEK tekstu (strona, artykuł, FAQ, opinia) przeczytać `C:\Users\lenovo\Documents\Claude\Projects\Pisanie tekstów\memory.md` i hub `C:\Users\lenovo\Documents\Claude\Projects\globalne-reguly-pisania-tekstow.md`. Reguły branżowe z tych plików dotyczą hydrauliki; do klimatyzacji stosować reguły stylu, a faktów technicznych o klimatyzacji nie zmyślać – czego nie ma w notatkach właściciela ani na stronie, o to zapytać.
+31. Bez zwrotów-wypełniaczy („warto pamiętać”, „w dzisiejszych czasach”, „bez wątpienia”); mieszać długość zdań; szyk prosty; body text min. 16 px na mobile.
+32. Bez przedziałów cenowych i kwot, o ile właściciel ich nie poda.
+33. Liczby o firmie (liczba montaży, staż, czas montażu, długość gwarancji, ocena Google) brać z istniejących stron serwisu, nie z pamięci.
+34. Bez emoji w nowych treściach, chyba że właściciel o nie poprosi.
+
+## Linkowanie wewnętrzne
+
+- Na każdej podstronie lokalnej jedno zdanie z linkami do 3 najbliższych dzielnic lub miast, które mają własną podstronę (anchor odmieniony, np. „montaż klimatyzacji na Targówku”). Zdanie na każdej stronie inne.
+- Wszystkie linki wewnętrzne bez ukośnika na końcu i bez `.html`; wyjątek: strona główna `/` i celowe strony produktowe `.html` z `public/`.
+
+### Narzędzie `tools/linkowanie/linkowanie.cjs` (od 30.11.2026, opis: `tools/linkowanie/README.md`)
+
+Pilnuje zdań o sąsiednich dzielnicach (`dane/sasiedzi.json`), kart poradnika dobranych po miejscu zlecenia i usłudze (`<PoradnikSection slugs={[...]} />`), rejestru artykułów (`dane/artykuly.json`) i linku do `/klimatyzacja-warszawa` (`dane/hub.json`).
+
+- **Po utworzeniu nowej podstrony lokalnej**: dopisać ją do `tools/linkowanie/dane/strony.json` (usługa `montaz` albo `serwis`, miejsce, anchor ODMIENIONY) i do `dane/sasiedzi.json` (do 3 celów + własne zdanie), potem `node tools/linkowanie/linkowanie.cjs status`, `sasiedzi --apply`, `karty --apply`, `git diff --stat`, build.
+- **Po dodaniu artykułu**: `artykuly --zapisz`, potwierdzić usługę i miejsce w rejestrze (`potwierdzone: true`), `karty --apply`, `git diff --stat`, build.
+- `status` wypisuje: strony i artykuły spoza rejestru, artykuły czekające na podstronę, artykuły zablokowane słownictwem montaż/serwis, różnice między stronami a rejestrem.
+- Bez `--apply` / `--zapisz` narzędzie niczego nie zmienia.
+
+## System title, H1 i slug (od 30.11.2026)
+
+Reguły, wzory i źródła: `tools/tytuly/README.md`. Przed zapisaniem KAŻDEJ nowej strony lub artykułu: `node tools/tytuly/tytuly.cjs sprawdz --slug ... --title "..." --h1 "..."` (dla artykułu `--slug blog/<slug>`) i wynik wpisać w podsumowaniu; `BLAD` poprawić przed publikacją (zwłaszcza K1 = inna strona zaczyna title od tej samej frazy). Narzędzie porównuje z folderem `dist`, więc najpierw `npm run build`. Po buildzie: `node tools/tytuly/tytuly.cjs audyt` (raport w `tools/tytuly/raport.md`). Starych title i adresów nie zmieniać bez zgody właściciela.
+
+## Rozdzielenie marek
+
+- Telefon WYŁĄCZNIE 888 806 921. Nigdy 510 733 300, 511 323 123, 880 308 067 ani 660 360 170.
+- Zero linków do domen pozostałych marek właściciela i zero przenoszenia ich realizacji, zdjęć, opinii i opisów przypadków.
+- W `public/video/` leży plik `kamerowanie-kanalizacji-warszawa.mp4` z innej branży – nie używać go na stronach.
+- Przed oddaniem strony: grep po numerach i domenach pozostałych marek → 0 wyników.
+
+## Zachowanie ogólne
+
+- **Pytanie ≠ polecenie** – na pytania odpowiadać, nie edytować plików. Działać dopiero na wyraźne polecenie.
+- Starych title, H1 i adresów nie zmieniać bez zgody właściciela.
+- Po commicie zacytować treść commit message w odpowiedzi.
+
 ## Stack technologiczny
 
 - **Framework**: [Astro](https://astro.build)
@@ -40,9 +259,9 @@ dist/             # Build output (nie edytować ręcznie)
 ## Design system – zmienne CSS
 
 ```css
---primary: #1a3a52    /* ciemny niebieski */
---accent:  #00a89d    /* turkus */
---bg:      #faf9f7
+--primary: #1a3a5c    /* ciemny niebieski */
+--accent:  #2563eb    /* niebieski */
+--bg:      #f8fafc
 --card:    #ffffff
 --text:    #2d3748
 --muted:   #718096
