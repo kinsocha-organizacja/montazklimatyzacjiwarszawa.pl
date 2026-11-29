@@ -46,7 +46,7 @@ Reguły przeniesione z projektu udraznianiekanalizacji.eu i dostosowane do temat
 
 9. **Style** – `public/css/style-index.css`; paleta zamknięta, layout w CSS, nie w `style="..."`. Navbar jest fixed (~80 px), główny kontener ma `padding-top: 6rem` lub więcej.
 
-10a. **H1 i title podstrony lokalnej bez dopisków o rodzaju zabudowy** (żądanie właściciela 30.11.2026): H1 = sama fraza „Montaż klimatyzacji [Miejsce]”, bez wzmianek typu „– bloki i nowe osiedla”, „– domy i niskie bloki”, „– domy i bloki”, „– kamienice, apartamentowce”. Title = fraza + „– wycena tel. 888 806 921”. Rodzaj zabudowy opisywać w treści, nie w H1 ani w title. Istniejących H1 i title starych stron nie zmieniać bez polecenia.
+10a. **H1 i title podstrony lokalnej bez dopisków o rodzaju zabudowy** (żądanie właściciela 30.11.2026): H1 = sama fraza „Montaż klimatyzacji [Miejsce]”, bez wzmianek typu „– bloki i nowe osiedla”, „– domy i niskie bloki”, „– domy i bloki”, „– kamienice, apartamentowce”. Title = fraza + „– wycena tel. 888 806 921”. Rodzaj zabudowy opisywać w treści, nie w H1 ani w title. Strony Mokotów, Targówek i Wesoła dostosowano do tej reguły 30.11.2026 na polecenie właściciela.
 
 10. **Długości** – slug ≤ 40 znaków, title 50–60 znaków, H1 20–70 znaków. Sprawdzić narzędziem `node tools/tytuly/tytuly.cjs sprawdz` (patrz „System title, H1 i slug”) i wpisać wynik w podsumowaniu.
 

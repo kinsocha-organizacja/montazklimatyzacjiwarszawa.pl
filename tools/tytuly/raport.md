@@ -1,13 +1,13 @@
 # Audyt title, H1 i slugów
 
-Data: 2026-11-29. Stron w indeksie: 164. Z błędem: 38. Tylko z uwagą: 104. Czyste: 22.
+Data: 2026-11-29. Stron w indeksie: 164. Z błędem: 35. Tylko z uwagą: 104. Czyste: 25.
 
 | Kod | Stron |
 |---|---|
 | D2 | 3 |
 | H1 | 103 |
 | K1 | 12 |
-| T1 | 113 |
+| T1 | 110 |
 | T2 | 6 |
 | T4 | 11 |
 | Z1 | 7 |
@@ -249,24 +249,6 @@ Data: 2026-11-29. Stron w indeksie: 164. Z błędem: 38. Tylko z uwagą: 104. Cz
 - BLAD K1: ta sama fraza na początku title co /lg-dualcool-standard2-2.5kw („LG DUALCOOL STANDARD 2”)
 - BLAD K1: ta sama fraza na początku title co /lg-dualcool-standard2-3.5kw („LG DUALCOOL STANDARD 2”)
 - BLAD K1: ta sama fraza na początku title co /lg-dualcool-standard2-5.0kw („LG DUALCOOL STANDARD 2”)
-
-## /montaz-klimatyzacji-mokotow
-
-- title (66): Klimatyzacja Mokotów – kamienice, apartamentowce, wille | Proklima
-- H1 (55): Klimatyzacja Mokotów – kamienice, bloki, apartamentowce
-- BLAD T1: title 66 zn. (max 60) – Google utnie lub przepisze
-
-## /montaz-klimatyzacji-targowek
-
-- title (74): Klimatyzacja Targówek – bloki z wielkiej płyty, Bródno, Zacisze | Proklima
-- H1 (46): Klimatyzacja Targówek – bloki, Bródno, Zacisze
-- BLAD T1: title 74 zn. (max 60) – Google utnie lub przepisze
-
-## /montaz-klimatyzacji-wesola
-
-- title (64): Klimatyzacja Wesoła – domy jednorodzinne, multi-split | Proklima
-- H1 (44): Klimatyzacja Wesoła – cały dom, jeden system
-- BLAD T1: title 64 zn. (max 60) – Google utnie lub przepisze
 
 ## /opinie/2
 
