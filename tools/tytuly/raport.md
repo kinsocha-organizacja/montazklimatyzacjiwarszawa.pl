@@ -1,6 +1,6 @@
 # Audyt title, H1 i slugów
 
-Data: 2026-11-29. Stron w indeksie: 164. Z błędem: 35. Tylko z uwagą: 104. Czyste: 25.
+Data: 2026-11-30. Stron w indeksie: 165. Z błędem: 35. Tylko z uwagą: 104. Czyste: 26.
 
 | Kod | Stron |
 |---|---|

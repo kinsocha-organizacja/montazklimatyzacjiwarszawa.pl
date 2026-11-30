@@ -19,5 +19,12 @@
     "miejsce": null,
     "zrodlo": "brak miejsca (poradnik ogólny)",
     "potwierdzone": false
+  },
+  "klimatyzator-mitsubishi-electric": {
+    "tytul": "Klimatyzator Mitsubishi Electric: wracam do swojej roboty",
+    "usluga": "oba",
+    "miejsce": "Rembertów",
+    "zrodlo": "kontekst treści: „Klimatyzator pracuje przy ul. Kramarskiej [w Rembertowie](/montaz-klimatyzacji-rembertow).…”",
+    "potwierdzone": true
   }
 }
