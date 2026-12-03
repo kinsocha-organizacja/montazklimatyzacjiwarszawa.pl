@@ -28,5 +28,11 @@
     "miejsce": "Rembertów",
     "anchor": "montaż klimatyzacji w Rembertowie",
     "preferencje_kart": []
+  },
+  "montaz-klimatyzacji-wilanow": {
+    "usluga": "montaz",
+    "miejsce": "Wilanów",
+    "anchor": "montaż klimatyzacji w Wilanowie",
+    "preferencje_kart": []
   }
 }
