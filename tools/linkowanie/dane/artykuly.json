@@ -33,5 +33,12 @@
     "miejsce": null,
     "zrodlo": "brak miejsca (poradnik ogólny)",
     "potwierdzone": true
+  },
+  "klimatyzator-nad-drzwiami": {
+    "tytul": "Klimatyzator nad drzwiami w lokalu usługowym – Gree",
+    "usluga": "montaz",
+    "miejsce": "Mokotów",
+    "zrodlo": "kontekst treści: „Lokal znajduje się [na Mokotowie](/montaz-klimatyzacji-mokotow). Jednostka wewnętrzna jest…”",
+    "potwierdzone": true
   }
 }
