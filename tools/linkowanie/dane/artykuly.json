@@ -75,5 +75,12 @@
     "miejsce": "Ursynów",
     "zrodlo": "kontekst treści: „Mieszkanie jest w bloku przy alei KEN [na Ursynowie](/montaz-klimatyzacji-ursynow). W blok…”",
     "potwierdzone": true
+  },
+  "proznia-montaz-klimatyzacji": {
+    "tytul": "Czy przy montażu klimatyzacji trzeba robić próżnię?",
+    "usluga": "montaz",
+    "miejsce": null,
+    "zrodlo": "brak miejsca (poradnik ogólny)",
+    "potwierdzone": true
   }
 }
