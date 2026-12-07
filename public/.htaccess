@@ -22,6 +22,14 @@ RewriteCond %{THE_REQUEST} \s/+([^?\s]*/)?index(\.html)?[?\s] [NC]
 RewriteRule ^(.*?)/?index(\.html)?$ /$1 [R=301,L]
 
 ######################################
+# 0y. Stare adresy produktów z katalogu głównego -> folder marki (301 jednym skokiem)
+######################################
+# /gree-fairy-2-7kw(.html) -> /gree/gree-fairy-2-7kw, /rotenso-mirai-2-6kw(.html) -> /rotenso/rotenso-mirai-2-6kw
+# Tylko gdy strona w folderze marki istnieje; inaczej adres idzie dalej i kończy się 404.
+RewriteCond %{DOCUMENT_ROOT}/$1/$1-$2.html -f
+RewriteRule ^(gree|rotenso)-([a-z0-9-]+?)(\.html)?/?$ /$1/$1-$2 [R=301,L]
+
+######################################
 # 1. USUŃ .html Z URL (301)
 ######################################
 # Jeśli ktoś wpisze .html, przekieruj na wersję bez rozszerzenia
