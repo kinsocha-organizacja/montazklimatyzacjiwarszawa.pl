@@ -4,9 +4,11 @@ import { getCollection } from "astro:content";
 
 interface Props {
   slugs?: string[];
+  pageTitle?: boolean;
+  exclude?: string;
 }
 
-const { slugs } = Astro.props;
+const { slugs, pageTitle = false, exclude } = Astro.props;
 
 const published = (await getCollection("blog"))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -14,7 +16,7 @@ const published = (await getCollection("blog"))
 
 const articles = slugs
   ? slugs.map((s) => published.find((a) => a.slug === s)).filter((a) => a !== undefined)
-  : published;
+  : published.filter(({ data }) => data.category !== exclude);
 
 const formatter = new Intl.DateTimeFormat("pl-PL", {
   day: "2-digit",
@@ -23,11 +25,13 @@ const formatter = new Intl.DateTimeFormat("pl-PL", {
 });
 ---
 
-<section class="poradnik-section" id="poradnik">
+<section class:list={["poradnik-section", pageTitle && "poradnik-section--page"]} id="poradnik">
   <div class="poradnik-box">
     <div class="poradnik-header">
       <span class="section-badge">Poradnik</span>
-      <h2>Artykuły o <span>klimatyzacji</span></h2>
+      {pageTitle
+        ? <h1>Poradnik o <span>klimatyzacji</span></h1>
+        : <h2>Artykuły o <span>klimatyzacji</span></h2>}
       {!slugs && <p>Praktyczne porady — jak wybrać klimatyzator, ile kosztuje montaż i kiedy warto zrobić serwis.</p>}
     </div>
 
@@ -117,6 +121,11 @@ const formatter = new Intl.DateTimeFormat("pl-PL", {
     margin-bottom: 10px;
   }
 
+  .poradnik-section--page {
+    padding-top: 130px;
+  }
+
+  .poradnik-header h1,
   .poradnik-header h2 {
     font-family: 'Playfair Display', serif;
     font-size: 32px;
@@ -125,6 +134,7 @@ const formatter = new Intl.DateTimeFormat("pl-PL", {
     margin: 10px 0;
   }
 
+  .poradnik-header h1 span,
   .poradnik-header h2 span {
     color: var(--accent);
   }
@@ -293,6 +303,11 @@ const formatter = new Intl.DateTimeFormat("pl-PL", {
       margin-bottom: 28px;
     }
 
+    .poradnik-section--page {
+      padding-top: 110px;
+    }
+
+    .poradnik-header h1,
     .poradnik-header h2 {
       font-size: 26px;
     }

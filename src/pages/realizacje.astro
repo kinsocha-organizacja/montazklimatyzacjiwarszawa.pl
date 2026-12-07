@@ -72,6 +72,15 @@ const canonical = "https://montazklimatyzacjiwarszawa.pl/realizacje";
         grid-template-columns: repeat(3, 1fr);
         gap: 28px;
       }
+      .realizacje-grupa {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(24px, 3.5vw, 32px);
+        color: #0f172a;
+        margin: 0 0 24px;
+      }
+      .realizacje-page-grid + .realizacje-grupa {
+        margin-top: 56px;
+      }
       .realizacja-card-lg {
         background: #fff;
         border-radius: 16px;
@@ -199,6 +208,7 @@ const canonical = "https://montazklimatyzacjiwarszawa.pl/realizacje";
   <!-- GALERIA -->
   <section class="realizacje-page">
     <div class="container">
+      <h2 class="realizacje-grupa">Zamontowane klimatyzatory</h2>
       <div class="realizacje-page-grid">
 
         <a class="realizacja-card-lg" href="/blog/klimatyzacja-na-balkonie">
@@ -219,17 +229,6 @@ const canonical = "https://montazklimatyzacjiwarszawa.pl/realizacje";
           <div class="realizacja-info">
             <span class="realizacja-dzielnica">Ursynów</span>
             <p>Jednostka zewnętrzna Gree Inverter z tej samej instalacji. Stoi na podłodze balkonu, na uchwytach z gumowymi podkładkami.</p>
-            <span class="realizacja-czytaj">Czytaj opis</span>
-          </div>
-        </a>
-
-        <a class="realizacja-card-lg" href="/blog/klimatyzator-mitsubishi-electric">
-          <div class="realizacja-img">
-            <img src="/img/klimatyzator-mitsubishi-electric-nad-oknem.webp" alt="Klimatyzator ścienny Mitsubishi Electric nad oknem, pod karniszem" width="1200" height="675" loading="lazy" decoding="async" />
-          </div>
-          <div class="realizacja-info">
-            <span class="realizacja-dzielnica">Rembertów</span>
-            <p>Klimatyzator Mitsubishi Electric nad oknem, tuż pod karniszem. Urządzenie, które kiedyś zakładałem, przeszło teraz przegląd.</p>
             <span class="realizacja-czytaj">Czytaj opis</span>
           </div>
         </a>
@@ -296,6 +295,22 @@ const canonical = "https://montazklimatyzacjiwarszawa.pl/realizacje";
           <div class="realizacja-info">
             <span class="realizacja-dzielnica">Wołomin</span>
             <p>Jednostka zewnętrzna Fuji Electric DC Inverter z czynnikiem R32. Zamontowana na wspornikach pod zadaszeniem — ochrona przed opadami i bezpośrednim słońcem.</p>
+            <span class="realizacja-czytaj">Czytaj opis</span>
+          </div>
+        </a>
+
+      </div>
+
+      <h2 class="realizacje-grupa">Serwisowane klimatyzatory</h2>
+      <div class="realizacje-page-grid">
+
+        <a class="realizacja-card-lg" href="/blog/klimatyzator-mitsubishi-electric">
+          <div class="realizacja-img">
+            <img src="/img/klimatyzator-mitsubishi-electric-nad-oknem.webp" alt="Klimatyzator ścienny Mitsubishi Electric nad oknem, pod karniszem" width="1200" height="675" loading="lazy" decoding="async" />
+          </div>
+          <div class="realizacja-info">
+            <span class="realizacja-dzielnica">Rembertów</span>
+            <p>Klimatyzator Mitsubishi Electric nad oknem, tuż pod karniszem. Urządzenie, które kiedyś zakładałem, przeszło teraz przegląd.</p>
             <span class="realizacja-czytaj">Czytaj opis</span>
           </div>
         </a>
