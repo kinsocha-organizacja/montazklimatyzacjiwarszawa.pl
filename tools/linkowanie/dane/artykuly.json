@@ -96,5 +96,12 @@
     "miejsce": "Targówek",
     "zrodlo": "kontekst treści: „Zlecenie było [na Targówku](/montaz-klimatyzacji-targowek). Zamontowaliśmy klimatyzator Ha…”",
     "potwierdzone": true
+  },
+  "klimatyzator-rotenso-tapeta": {
+    "tytul": "Klimatyzator na ścianie z tapetą – Rotenso w Ursusie",
+    "usluga": "montaz",
+    "miejsce": "Ursus",
+    "zrodlo": "tytuł/nagłówek/opis",
+    "potwierdzone": true
   }
 }
