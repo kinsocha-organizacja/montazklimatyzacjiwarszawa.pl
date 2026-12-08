@@ -185,6 +185,30 @@ W artykułach `/blog/` telefonu NIE wstawiać do H1.
 
 28. **Wideo** – każdy `<video>` ma `preload="none"`, `poster` (webp), `playsinline` i blok JSON-LD `VideoObject`; plik H.264, nazwa SEO.
 
+## Realizacja – najlepsze praktyki (ustalone 08.12.2026 przy realizacji z Targówka)
+
+Polecenie właściciela: „zrób fajne SEO i przydatne dla ludzi”. Wzór wykonania: `src/content/blog/jednostka-zewnetrzna-na-elewacji.mdx`. Kolejność pracy:
+
+29a. **Jedna realizacja = jedno pytanie, które ludzie wpisują w Google.** Najpierw obejrzeć zdjęcia i nazwać to, co je wyróżnia (jednostka nisko na elewacji, na balkonie, pod zadaszeniem, czarna obudowa). Potem sprawdzić podpowiedzi Google dla tego tematu i wybrać frazę-pytanie. Podpowiedzi pobierać skryptem Node (`fetch` na `suggestqueries.google.com/complete/search?client=chrome&hl=pl&gl=pl&q=...` z `encodeURIComponent`); `curl` w Git Bash psuje polskie znaki i zwraca puste listy. Ahrefs nie podaje wolumenów (plan), więc nie pisać o „liczbie wyszukiwań”.
+
+29b. **Zero dublowania tematów.** Przed wyborem tytułu: `grep -H "^title:" src/content/blog/*.mdx`. Nowy tekst odpowiada na pytanie, którego nie ma żaden istniejący artykuł. Wątek opisany już gdzie indziej (zgoda, skropliny, hałas, wsporniki pod zadaszeniem) dostaje najwyżej 2–3 zdania.
+
+29c. **Tytuł i H1 = fraza z podpowiedzi + pytanie albo problem**, bez dzielnicy, 50–60 znaków (np. „Jednostka zewnętrzna klimatyzacji na elewacji – jak wysoko?”). Slug = sama fraza. Dzielnica tylko w leadzie, raz, z linkiem do jej podstrony.
+
+29d. **Nagłówki H2 to pytania lub hasła z podpowiedzi Google, a pierwsze 1–2 zdania pod nagłówkiem odpowiadają wprost.** Dopiero potem szczegół ze zlecenia. Taki układ czyta się szybko na telefonie i nadaje się na wyróżniony fragment w Google oraz do odpowiedzi SI.
+
+29e. **Pisać tylko to, co widać na zdjęciach, i to, co ma źródło.** Fakty ogólne brać z poradnika lub instrukcji producenta (Rotenso, Daikin, Samsung, Haier, Gree); liczbę podawać ze wskazaniem, kto ją podaje („Rotenso w swoim poradniku podaje…”). Gdy źródła podają różne wartości (np. odstęp od ściany 10–30 cm), nie wybierać jednej – napisać, że podaje ją instrukcja danego modelu. Czego nie widać i czego właściciel nie podał (rodzaj budynku, piętro, model, moc, czy była zgoda, dokąd idą skropliny) – pominąć, a w podsumowaniu wypisać jako założenia do potwierdzenia.
+
+29f. **Tekst ma pomóc w decyzji, nie zachwalać.** Każda sekcja mówi, od czego coś zależy i co z tego wynika dla czytelnika (mechanizm: „zimą jednostka się odszrania i spod spodu ścieka woda”). Bez przymiotników typu „estetyczny”, „profesjonalny”, „dyskretny”. Długość wynika z liczby faktów (zwykle 300–500 słów), bez dopisywania akapitów dla objętości.
+
+29g. **Zdjęcia.** Hero 1200 × 675 (16:9) – kadr pokazujący temat z tytułu. W treści inne kadry niż hero: detal, o którym mówi tekst (wsporniki, podkładki), i drugie urządzenie z instalacji. Każde zdjęcie stoi pod nagłówkiem, który je opisuje. Nazwa pliku = to, co widać, słowami z frazy (`wsporniki-jednostki-zewnetrznej-klimatyzacji.webp`), `alt` opisuje obraz jednym zdaniem, zawsze `width`, `height`, `loading="lazy"`. Tylko przycięcie i webp (sharp z `.rotate()`, bo zdjęcia z telefonu mają orientację w EXIF); w treści 800 px szerokości, jakość ok. 82.
+
+29h. **FAQ: 5 pytań z podpowiedzi Google, innych niż nagłówki H2.** Pierwsze pytanie „Jak umówić…” z numerem 888 806 921. Odpowiedź zaczyna się od „Może / Tak / Nie”, potem jedno–dwa zdania. Pytania w HTML i w JSON-LD identyczne.
+
+29i. **Kafle na `/realizacje`:** dwa na jedno zlecenie (jednostka zewnętrzna i wewnętrzna), oba prowadzą do artykułu, wstawiane na początku grupy „Zamontowane klimatyzatory” albo „Serwisowane klimatyzatory”. Kafel pionowy 600 × 800, poziomy 800 × 600.
+
+29j. **Po napisaniu:** `artykuly --zapisz` → w `tools/linkowanie/dane/artykuly.json` ustawić `usluga` i `potwierdzone: true` → `status` → `karty --apply` → `git diff --stat` → `npm run build` → kontrole z punktu 11 → `tytuly.cjs sprawdz` → podgląd w Chrome. W podsumowaniu: adres, długości slug/title/H1, lista założeń do potwierdzenia.
+
 ## Zasady pisania tekstów
 
 30. Przed pisaniem JAKIEGOKOLWIEK tekstu (strona, artykuł, FAQ, opinia) przeczytać `C:\Users\lenovo\Documents\Claude\Projects\Pisanie tekstów\memory.md` i hub `C:\Users\lenovo\Documents\Claude\Projects\globalne-reguly-pisania-tekstow.md`. Reguły branżowe z tych plików dotyczą hydrauliki; do klimatyzacji stosować reguły stylu, a faktów technicznych o klimatyzacji nie zmyślać – czego nie ma w notatkach właściciela ani na stronie, o to zapytać.
