@@ -30,6 +30,14 @@ RewriteCond %{DOCUMENT_ROOT}/$1/$1-$2.html -f
 RewriteRule ^(gree|rotenso)-([a-z0-9-]+?)(\.html)?/?$ /$1/$1-$2 [R=301,L]
 
 ######################################
+# 0x. Realizacje przeniesione z /blog/ do /realizacje/ (301 jednym skokiem)
+######################################
+# /blog/klimatyzacja-na-balkonie(.html) -> /realizacje/klimatyzacja-na-balkonie
+# Tylko gdy strona w folderze realizacje istnieje; poradniki zostają pod /blog/.
+RewriteCond %{DOCUMENT_ROOT}/realizacje/$1.html -f
+RewriteRule ^blog/([a-z0-9-]+?)(\.html)?/?$ /realizacje/$1 [R=301,L]
+
+######################################
 # 1. USUŃ .html Z URL (301)
 ######################################
 # Jeśli ktoś wpisze .html, przekieruj na wersję bez rozszerzenia

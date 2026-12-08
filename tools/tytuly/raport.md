@@ -1,6 +1,6 @@
 # Audyt title, H1 i slugów
 
-Data: 2026-11-30. Stron w indeksie: 165. Z błędem: 35. Tylko z uwagą: 104. Czyste: 26.
+Data: 2026-12-08. Stron w indeksie: 176. Z błędem: 35. Tylko z uwagą: 104. Czyste: 37.
 
 | Kod | Stron |
 |---|---|
@@ -10,7 +10,7 @@ Data: 2026-11-30. Stron w indeksie: 165. Z błędem: 35. Tylko z uwagą: 104. Cz
 | T1 | 110 |
 | T2 | 6 |
 | T4 | 11 |
-| Z1 | 7 |
+| Z1 | 6 |
 
 ## /blog/jak-wybrac-klimatyzator
 
@@ -285,9 +285,8 @@ Data: 2026-11-30. Stron w indeksie: 165. Z błędem: 35. Tylko z uwagą: 104. Cz
 ## /blog
 
 - title (34): Poradnik o klimatyzacji – artykuły
-- H1 (27): Poradnik – starsze artykuły
+- H1 (23): Poradnik o klimatyzacji
 - UWAGA T1: title 34 zn. – jest miejsce do 60
-- UWAGA Z1: fraza z title („Poradnik o klimatyzacji”) nie powtarza się w H1
 
 ## /gree/gree-airy-2-7kw
 

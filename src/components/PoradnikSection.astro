@@ -41,7 +41,7 @@ const formatter = new Intl.DateTimeFormat("pl-PL", {
           <meta itemprop="datePublished" content={article.data.pubDate.toISOString()} />
           <meta itemprop="author" content="Proklima — Montaż Klimatyzacji Warszawa" />
 
-          <a href={`/blog/${article.slug}`} class="poradnik-card-image">
+          <a href={`/${article.data.category === "Realizacja" ? "realizacje" : "blog"}/${article.slug}`} class="poradnik-card-image">
             <Picture
               loading="lazy"
               width={400}
@@ -56,7 +56,7 @@ const formatter = new Intl.DateTimeFormat("pl-PL", {
             <span class="poradnik-category">{article.data.category}</span>
 
             <h3 itemprop="headline">
-              <a href={`/blog/${article.slug}`} itemprop="url">
+              <a href={`/${article.data.category === "Realizacja" ? "realizacje" : "blog"}/${article.slug}`} itemprop="url">
                 {article.data.title}
               </a>
             </h3>
@@ -82,7 +82,7 @@ const formatter = new Intl.DateTimeFormat("pl-PL", {
               </span>
             </div>
 
-            <a href={`/blog/${article.slug}`} class="poradnik-link">
+            <a href={`/${article.data.category === "Realizacja" ? "realizacje" : "blog"}/${article.slug}`} class="poradnik-link">
               Czytaj więcej
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"/>

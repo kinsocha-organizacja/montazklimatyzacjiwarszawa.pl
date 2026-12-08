@@ -21,7 +21,7 @@ Reguły przeniesione z projektu udraznianiekanalizacji.eu i dostosowane do temat
 |---|---|---|---|
 | Usługowa lokalna (dzielnica, miasto) | `src/pages/<usluga>-<miejsce>.astro` | `/montaz-klimatyzacji-wesola` | strona wskazana w poleceniu, domyślnie `src/pages/montaz-klimatyzacji-wesola.astro` |
 | Usługowa ogólna (bez miejsca w slugu) | `src/pages/<usluga>.astro` | np. `/serwis-klimatyzacji` | strona wskazana w poleceniu |
-| Poradnikowa i realizacja | `src/content/blog/<slug>.mdx` | `/blog/<slug>` | istniejący artykuł w `src/content/blog/` |
+| Poradnikowa i realizacja | `src/content/blog/<slug>.mdx` | poradnik: `/blog/<slug>`; realizacja: `/realizacje/<slug>` | istniejący artykuł w `src/content/blog/` |
 
 ## Checklist – obowiązkowe elementy każdej nowej podstrony usługowej
 
@@ -162,6 +162,8 @@ Przy każdej nowej podstronie usługowej zastosować co najmniej jedną (najlepi
 W artykułach `/blog/` telefonu NIE wstawiać do H1.
 
 ## Podstrona poradnikowa i realizacja (`/blog/`)
+
+19a. **Adres zależy od kategorii (decyzja właściciela 08.12.2026).** Wszystkie pliki leżą w `src/content/blog/`, ale artykuł z `category: Realizacja` buduje się pod `/realizacje/<slug>` (szablon `src/pages/realizacje/[...slug].astro`), a pozostałe pod `/blog/<slug>` (szablon `src/pages/blog/[...slug].astro`). Linki do realizacji pisać zawsze jako `/realizacje/<slug>`; `PoradnikSection` dobiera adres sam. Stare adresy `/blog/<slug>` realizacji przekierowuje 301 reguła 0x w `public/.htaccess`. Zmiana kategorii istniejącego artykułu zmienia jego adres, więc wymaga poprawienia linków i sprawdzenia przekierowania. W `tytuly.cjs sprawdz` dla realizacji podawać `--slug realizacje/<slug>`.
 
 20. **Plik** `src/content/blog/<slug>.mdx`. Wszystkie pola frontmatter są wymagane przez `src/content/config.ts`: `title`, `description` (maks. 220 znaków), `pubDate`, `author`, `keywords` (maks. 200 znaków), `articleHeadline`, `articleDescription`, `hero`, `heroTitle`, `heroCaption`, `heroLead`, `heroAlt`, `readingTime`, `category`; opcjonalnie `updatedDate`.
 
