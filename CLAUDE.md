@@ -31,7 +31,7 @@ Reguły przeniesione z projektu udraznianiekanalizacji.eu i dostosowane do temat
 
 3. **Navbar** – link w menu „Dzielnice” w `src/components/Navbar.astro`, potem `node scripts/sync-navbar.cjs` (aktualizuje strony `.html` w `public/`). Od razu, bez czekania na pytanie.
 
-4. **Lista dzielnic** – link na `src/pages/klimatyzacja-warszawa.astro`.
+4. **Lista dzielnic** – strona zbiorcza `/klimatyzacja-warszawa` została usunięta 10.12.2026 (celowała w tę samą frazę co strona główna; adres przekierowuje 301 na `/`, reguła 0w w `public/.htaccess`). Nie linkować do niej i nie odtwarzać jej bez polecenia; nowa podstrona dostaje link tylko w navbarze.
 
 5. **FAQ** – sekcja `<h2>` z pytaniami o temat i miejsce strony, min. 4–5 pytań w formie ze wzoru (`<div class="faq-item">` z pytaniem w `<h3>`), PRZED końcowym CTA. Pytania i odpowiedzi trzymać w tablicy `faq` we frontmatterze i z niej generować zarówno HTML, jak i JSON-LD (wzór: `src/pages/montaz-klimatyzacji-ursynow.astro`). Pytania unikalne dla danej strony.
 
@@ -68,7 +68,7 @@ Reguły przeniesione z projektu udraznianiekanalizacji.eu i dostosowane do temat
 
    Wyjątki – inne nazwy dzielnic i miast mogą pojawić się TYLKO w:
    - navbarze
-   - sekcji z linkami do pobliskich dzielnic i miast – maks. 4 linki (na `index` i `/klimatyzacja-warszawa` może być więcej)
+   - sekcji z linkami do pobliskich dzielnic i miast – maks. 4 linki (na `index` może być więcej)
 
    Osiedla leżące w dzielnicy ze sluga (np. Stara Miłosna na stronie Wesołej) wolno wymienić, o ile osiedle nie ma własnej podstrony. Osiedla podawać wyłącznie odmienione i w zdaniu („na Stokłosach i Kabatach”), nigdy w mianowniku, na liście ani w nagłówku. Nie pisać zdań łączących jednostkę nadrzędną z podrzędną („X to osiedle na Y”).
 
@@ -86,7 +86,7 @@ Reguły przeniesione z projektu udraznianiekanalizacji.eu i dostosowane do temat
    - slug z „montaz” → `montaz-klimatyzacji-wesola.webp`, `jednostka-zewnetrzna-klimatyzacji.webp`, `klimatyzator-scienny-salon.webp`; zakaz `serwis-*`, `czyszczenie-*`, `odgrzybianie-*`
    - slug serwisowy → `serwis-klimatyzacji-*.webp`, `czyszczenie-klimatyzatora.webp`, `przeglad-klimatyzacji.webp`; zakaz `montaz-*`
 
-8c. **Na stronach ogólnych (bez miejsca w slugu) i w artykułach nie wymieniać nazw dzielnic ani miast, które są slugami podstron.** Pisać „działamy w Warszawie i okolicach”. Wyjątek: lista dzielnic na `/klimatyzacja-warszawa` i `index` oraz jedno wskazanie miejsca zlecenia w realizacji (z linkiem do podstrony tej dzielnicy).
+8c. **Na stronach ogólnych (bez miejsca w slugu) i w artykułach nie wymieniać nazw dzielnic ani miast, które są slugami podstron.** Pisać „działamy w Warszawie i okolicach”. Wyjątek: lista dzielnic na `index` oraz jedno wskazanie miejsca zlecenia w realizacji (z linkiem do podstrony tej dzielnicy).
 
 8d. **Opinie inline w pliku `.astro`** – autor „Pan/Pani Imię Nazwisko” bez lokalizacji; zero nazw dzielnic i miast z innych podstron; zero kwot w zł.
 
@@ -269,7 +269,6 @@ src/
     kontakt.astro
     opinie.astro
     realizacje.astro
-    klimatyzacja-warszawa.astro
     montaz-klimatyzacji-mokotow.astro
     montaz-klimatyzacji-targowek.astro
     montaz-klimatyzacji-wesola.astro
