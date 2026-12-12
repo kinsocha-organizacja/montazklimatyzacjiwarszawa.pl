@@ -1,0 +1,246 @@
+---
+import Default from "@layouts/Default.astro";
+import PoradnikSection from "@components/PoradnikSection.astro";
+import opinie from "@data/opinie.json";
+
+const title = "Montaż klimatyzacji Praga-Północ – wycena tel. 888 806 921";
+const description =
+  "Montaż klimatyzacji na Pradze-Północ: kamienice, bloki i nowe budynki wspólnot. Bezpłatna wycena na miejscu. Zadzwoń: 888 806 921.";
+const keywords =
+  "montaż klimatyzacji Praga-Północ, klimatyzacja Praga Północ, klimatyzacja w kamienicy Praga, klimatyzator do mieszkania Praga-Północ, klimatyzacja Stara Praga";
+const canonical = "https://montazklimatyzacjiwarszawa.pl/montaz-klimatyzacji-praga-polnoc";
+
+const faq = [
+  {
+    q: "Jak umówić montaż klimatyzacji na Pradze-Północ?",
+    a: "Zadzwoń pod numer 888 806 921. Zapytamy o rodzaj budynku, metraż i wysokość pokoi oraz o miejsce na jednostkę zewnętrzną, a potem zaproponujemy urządzenie i termin.",
+  },
+  {
+    q: "Czy w kamienicy można zamontować klimatyzację?",
+    a: "Tak. Jednostka zewnętrzna trafia zwykle na ścianę od podwórza. Jeśli budynek jest wpisany do rejestru zabytków, potrzebne jest też pozwolenie konserwatora.",
+  },
+  {
+    q: "Czy gruby mur z cegły utrudnia montaż klimatyzatora?",
+    a: "Nie. Przewiert przez gruby mur trwa dłużej niż przez cienką ścianę, ale po montażu zostaje jeden otwór, schowany za jednostką wewnętrzną albo w korytku.",
+  },
+  {
+    q: "Jak dobrać moc klimatyzatora do wysokiego pokoju?",
+    a: "Od kubatury, nie od samego metrażu. Pokój o wysokości ponad 3 metrów ma więcej powietrza do schłodzenia niż pokój o tej samej powierzchni w bloku.",
+  },
+  {
+    q: "Ile trwa montaż klimatyzatora w mieszkaniu?",
+    a: "Od 4 do 8 godzin, podczas jednej wizyty. Czas zależy od długości instalacji między jednostkami i od ściany, w której wiercimy.",
+  },
+];
+
+const avgRating = (opinie.reduce((sum, o) => sum + o.ocena, 0) / opinie.length).toFixed(1);
+
+const ratingSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWorkSeries",
+  "name": "Montaż klimatyzacji Praga-Północ",
+  "url": canonical,
+  "description": description,
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": avgRating,
+    "bestRating": "5",
+    "ratingCount": opinie.length,
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faq.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a },
+  })),
+};
+---
+
+<Default
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical={canonical}
+>
+  <Fragment slot="head">
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <link rel="preload" href="/img/balwanek.webp" as="image" />
+  </Fragment>
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ratingSchema)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-circle-small"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Strona główna</a> › <strong>Praga-Północ</strong>
+        </nav>
+        <h1>Montaż klimatyzacji <span>Praga-Północ</span></h1>
+        <p>
+          Na Pradze-Północ montujemy klimatyzatory w kamienicach, w blokach i w nowych budynkach wspólnot. W kamienicy najwięcej zależy od miejsca na jednostkę zewnętrzną i od wysokości pokoi. W bloku i w nowym budynku liczą się zasady spółdzielni albo wspólnoty. Urządzenie zakładamy podczas jednej wizyty.
+        </p>
+        <div class="hero-cta-row">
+          <a href="tel:+48888806921" class="cta-primary">Zadzwoń: 888 806 921</a>
+          <a href="/#klimatyzatory" class="cta-outline">Zobacz klimatyzatory</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrapper">
+          <div class="hero-image-inner">
+            <div class="hero-snow">
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+            </div>
+            <img src="/img/balwanek.webp" alt="Montaż klimatyzacji Praga-Północ – Proklima" width="600" height="336" fetchpriority="high" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kamienica -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Kamienica – jednostka zewnętrzna od strony podwórza</h2>
+      <p>
+        W kamienicy jednostki zewnętrznej nie wiesza się na ścianie od ulicy. Trafia na ścianę od podwórza, na balkon albo na dach, czyli tam, gdzie nie zmienia wyglądu frontu budynku.
+      </p>
+      <p>
+        Podwórze kamienicy bywa ciasne i zamknięte z czterech stron. Dlatego miejsce wybieramy z dala od okien sąsiadów, a pod jednostkę dajemy podkładki antywibracyjne, żeby drgania nie przechodziły na mur.
+      </p>
+      <p>
+        Mury są z cegły i mają kilkadziesiąt centymetrów grubości. Przewiert trwa dłużej niż w bloku. Po montażu zostaje jeden otwór, uszczelniony i zakryty.
+      </p>
+    </div>
+  </section>
+
+  <!-- Wysokie pokoje -->
+  <section class="content-section content-alt">
+    <div class="container">
+      <h2>Wysokie pokoje – moc klimatyzatora liczona od kubatury</h2>
+      <p>
+        Punktem wyjścia jest przelicznik 100 W na metr kwadratowy pokoju. Zakłada on zwykłą wysokość mieszkania. Pokój w kamienicy ma często ponad 3 metry, więc przy tej samej powierzchni jest w nim więcej powietrza do schłodzenia.
+      </p>
+      <p>
+        Dlatego moc dobieramy po obejrzeniu mieszkania. Mierzymy wysokość pokoju, sprawdzamy, na którą stronę wychodzą okna i czy pokoje są połączone szerokim przejściem.
+      </p>
+      <p>
+        W wysokim pokoju jednostka wewnętrzna nie musi wisieć pod samym sufitem. Wieszamy ją na takiej wysokości, żeby dało się wyjąć i umyć filtry.
+      </p>
+    </div>
+  </section>
+
+  <!-- Zgoda -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Kto wydaje zgodę na jednostkę zewnętrzną</h2>
+      <p>
+        Ściana zewnętrzna i dach są częścią wspólną budynku. Zanim zawiśnie na nich urządzenie, potrzebna jest zgoda. Wniosek przygotowujemy za właściciela mieszkania.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="icon">1</div>
+          <h3>Kamienica wspólnoty</h3>
+          <p>Zgodę wydaje wspólnota mieszkaniowa. We wniosku opisujemy miejsce urządzenia, trasę rur i odprowadzenie skroplin.</p>
+        </div>
+        <div class="info-box">
+          <div class="icon">2</div>
+          <h3>Budynek w rejestrze zabytków</h3>
+          <p>Oprócz zgody wspólnoty potrzebne jest pozwolenie konserwatora zabytków. Do wniosku dołączamy opis miejsca i sposobu mocowania.</p>
+        </div>
+        <div class="info-box">
+          <div class="icon">3</div>
+          <h3>Blok i nowy budynek</h3>
+          <p>Decyduje spółdzielnia albo wspólnota. Jeśli regulamin wskazuje miejsce na jednostki zewnętrzne, trzymamy się tego miejsca.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instalacja elektryczna -->
+  <section class="content-section content-alt">
+    <div class="container">
+      <h2>Instalacja elektryczna w starym budynku</h2>
+      <p>
+        Klimatyzator podłączamy do osobnego obwodu z zabezpieczeniem 16 A. W starym budynku zaczynamy więc od rozdzielnicy. Sprawdzamy, czy jest w niej miejsce na nowe zabezpieczenie i w jakim stanie są przewody.
+      </p>
+      <p>
+        Jeżeli mieszkanie ma starą instalację, mówimy o tym przed montażem. Właściciel wie wtedy, co elektryk powinien przygotować, zanim przyjedziemy z urządzeniem.
+      </p>
+    </div>
+  </section>
+
+  <!-- Okolica -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Dojazd i części Pragi-Północ, w których montujemy</h2>
+      <p>
+        Jeździmy do kamienic na Starej i Nowej Pradze oraz na Szmulowiźnie, do bloków na Pelcowiźnie i do nowych budynków w Porcie Praskim.
+      </p>
+      <p>
+        <strong>Zadzwoń: 888 806 921</strong> i umów montaż klimatyzacji na Pradze-Północ. Dojazd jest wliczony w cenę montażu.
+      </p>
+
+      <!-- nearby-links -->
+      <p>
+        Po sąsiedzku wykonujemy <a href="/montaz-klimatyzacji-targowek">montaż klimatyzacji na Targówku</a>. Osobne strony mają też <a href="/montaz-klimatyzacji-rembertow">montaż klimatyzacji w Rembertowie</a> i <a href="/montaz-klimatyzacji-mokotow">montaż klimatyzacji na Mokotowie</a>.
+      </p>
+    </div>
+  </section>
+
+  <PoradnikSection slugs={["korytko-klimatyzacji","klimatyzator-rotenso-tapeta","klimatyzator-haier-szara-sciana"]} />
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Najczęstsze pytania – montaż klimatyzacji Praga-Północ</h2>
+
+      {faq.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA Bottom -->
+  <section class="cta-bottom">
+    <div class="container">
+      <h2>Bezpłatna wycena montażu na Pradze-Północ</h2>
+      <p>Obejrzymy mieszkanie i wskażemy miejsce na obie jednostki.</p>
+      <a href="tel:+48888806921" class="btn-white">888 806 921</a>
+    </div>
+  </section>
+
+</Default>

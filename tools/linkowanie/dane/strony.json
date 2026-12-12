@@ -34,5 +34,11 @@
     "miejsce": "Wilanów",
     "anchor": "montaż klimatyzacji w Wilanowie",
     "preferencje_kart": []
+  },
+  "montaz-klimatyzacji-praga-polnoc": {
+    "usluga": "montaz",
+    "miejsce": "Praga Północ",
+    "anchor": "montaż klimatyzacji na Pradze-Północ",
+    "preferencje_kart": []
   }
 }
