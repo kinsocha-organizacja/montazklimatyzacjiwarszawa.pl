@@ -110,5 +110,12 @@
     "miejsce": "Praga Północ",
     "zrodlo": "kontekst treści: „Zlecenie było na Pradze-Północ: [montaż klimatyzacji](/) w pokoju…”",
     "potwierdzone": true
+  },
+  "klimatyzacja-wielka-plyta": {
+    "tytul": "Klimatyzacja w bloku z wielkiej płyty – jednostka na ścianie",
+    "usluga": "montaz",
+    "miejsce": "Mokotów",
+    "zrodlo": "kontekst treści: „Zlecenie było na Stegnach, [na Mokotowie](/montaz-klimatyzacji-mokotow). To osiedle bloków…”",
+    "potwierdzone": true
   }
 }
