@@ -103,5 +103,12 @@
     "miejsce": "Ursus",
     "zrodlo": "tytuł/nagłówek/opis",
     "potwierdzone": true
+  },
+  "korytko-klimatyzacji": {
+    "tytul": "Korytko do klimatyzacji w pokoju – kiedy jest potrzebne?",
+    "usluga": "montaz",
+    "miejsce": "Praga-Północ",
+    "zrodlo": "kontekst treści: „Zlecenie było na Pradze-Północ: [montaż klimatyzacji](/) w pokoju…”",
+    "potwierdzone": true
   }
 }
