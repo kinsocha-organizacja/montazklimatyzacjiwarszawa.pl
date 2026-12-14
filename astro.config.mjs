@@ -20,15 +20,35 @@ const publicHtmlWithoutExtension = {
   },
 };
 
+const SITE = "https://montazklimatyzacjiwarszawa.pl";
+
+// Strony .html z public/ nie przechodzą przez Astro, więc @astrojs/sitemap ich nie widzi.
+// Do mapy trafia tylko strona, której canonical wskazuje na nią samą.
+function publicHtmlPages(dir = "public") {
+  const pages = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      pages.push(...publicHtmlPages(full));
+    } else if (entry.name.endsWith(".html")) {
+      const own = SITE + "/" + path.relative("public", full).split(path.sep).join("/").replace(/\.html$/, "");
+      const html = fs.readFileSync(full, "utf8");
+      const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+      if (canonical === own && !/<meta name="robots"[^>]*noindex/i.test(html)) pages.push(own);
+    }
+  }
+  return pages.sort();
+}
+
 export default defineConfig({
-  site: "https://montazklimatyzacjiwarszawa.pl/",
+  site: SITE + "/",
   build: {
     format: "file",
   },
   integrations: [
     mdx(),
     react(),
-    sitemap(),
+    sitemap({ customPages: publicHtmlPages() }),
   ],
   vite: {
     plugins: [publicHtmlWithoutExtension],
