@@ -117,5 +117,19 @@
     "miejsce": "Mokotów",
     "zrodlo": "kontekst treści: „Zlecenie było na Stegnach, [na Mokotowie](/montaz-klimatyzacji-mokotow). To osiedle bloków…”",
     "potwierdzone": true
+  },
+  "klimatyzator-pod-sufitem-podwieszanym": {
+    "tytul": "Klimatyzator pod sufitem podwieszanym – Gree nad zegarem",
+    "usluga": "montaz",
+    "miejsce": "Wesoła",
+    "zrodlo": "kontekst treści: „Zlecenie było [w Wesołej](/montaz-klimatyzacji-wesola) przy ul. Jana Pawła II, w Warszawie…”",
+    "potwierdzone": true
+  },
+  "odleglosc-klimatyzatora-od-sufitu": {
+    "tytul": "Odległość klimatyzatora od sufitu – ile cm zostawić?",
+    "usluga": "montaz",
+    "miejsce": null,
+    "zrodlo": "brak miejsca (poradnik ogólny)",
+    "potwierdzone": true
   }
 }
