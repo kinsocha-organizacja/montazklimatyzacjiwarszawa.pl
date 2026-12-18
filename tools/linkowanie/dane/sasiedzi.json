@@ -29,9 +29,10 @@
   "montaz-klimatyzacji-targowek": {
     "cele": [
       "montaz-klimatyzacji-praga-polnoc",
-      "montaz-klimatyzacji-rembertow"
+      "montaz-klimatyzacji-rembertow",
+      "montaz-klimatyzacji-marki"
     ],
-    "zdanie": "Osobne opisy mają dwie dzielnice w pobliżu: {a} i {b}."
+    "zdanie": "Osobne opisy mają dwie dzielnice w pobliżu: {a} i {b}. Tuż za granicą Warszawy wykonujemy {c}."
   },
   "montaz-klimatyzacji-wilanow": {
     "cele": [
@@ -47,5 +48,13 @@
       "montaz-klimatyzacji-mokotow"
     ],
     "zdanie": "Po sąsiedzku wykonujemy {a}. Osobne strony mają też {b} i {c}."
+  },
+  "montaz-klimatyzacji-marki": {
+    "cele": [
+      "montaz-klimatyzacji-targowek",
+      "montaz-klimatyzacji-praga-polnoc",
+      "montaz-klimatyzacji-rembertow"
+    ],
+    "zdanie": "Po warszawskiej stronie granicy wykonujemy {a}. Osobne strony mają też {b} i {c}."
   }
 }

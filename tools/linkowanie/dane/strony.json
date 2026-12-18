@@ -40,5 +40,11 @@
     "miejsce": "Praga Północ",
     "anchor": "montaż klimatyzacji na Pradze-Północ",
     "preferencje_kart": []
+  },
+  "montaz-klimatyzacji-marki": {
+    "usluga": "montaz",
+    "miejsce": "Marki",
+    "anchor": "montaż klimatyzacji w Markach",
+    "preferencje_kart": []
   }
 }
