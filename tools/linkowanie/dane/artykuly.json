@@ -131,5 +131,19 @@
     "miejsce": null,
     "zrodlo": "brak miejsca (poradnik ogólny)",
     "potwierdzone": true
+  },
+  "skropliny-z-klimatyzacji": {
+    "tytul": "Skropliny z klimatyzacji – gdzie i jak je odprowadzić?",
+    "usluga": "montaz",
+    "miejsce": null,
+    "zrodlo": "brak miejsca (poradnik ogólny)",
+    "potwierdzone": true
+  },
+  "klimatyzacja-osobny-obwod": {
+    "tytul": "Czy klimatyzacja musi być na osobnym obwodzie w mieszkaniu?",
+    "usluga": "montaz",
+    "miejsce": null,
+    "zrodlo": "brak miejsca (poradnik ogólny)",
+    "potwierdzone": true
   }
 }
