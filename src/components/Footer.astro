@@ -1,15 +1,11 @@
 ---
+const rok = new Date().getFullYear();
 ---
 
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="/" class="nav-logo" style="color: white;">
-        <span class="logo-snowflake">❄️</span>
-        <span class="logo-text-new">
-          <span style="color: white;">Zamontuj</span> <span class="logo-text-blue">Klimatyzację</span>
-        </span>
-      </a>
+      <a href="/" class="footer-logo" aria-label="Proklima - Strona główna">Pro<span>klima</span></a>
       <p>Profesjonalny montaż i serwis klimatyzacji w Warszawie i okolicach. Zaufaj ekspertom.</p>
     </div>
     <div class="footer-col">
@@ -30,6 +26,19 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <span>&copy; 2025 Proklima. Wszelkie prawa zastrzeżone.</span>
+    <span>&copy; {rok} Proklima. Wszelkie prawa zastrzeżone.</span>
   </div>
 </footer>
+
+<style>
+  .footer-logo {
+    display: inline-block;
+    font-size: 22px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+  }
+  .footer-logo span {
+    color: #60a5fa;
+  }
+</style>
