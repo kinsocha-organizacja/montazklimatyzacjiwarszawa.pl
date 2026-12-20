@@ -169,7 +169,7 @@ W artykułach `/blog/` telefonu NIE wstawiać do H1.
 
 21. **`pubDate`** – losowa, nieokrągła godzina (np. `14:37:22`), nigdy `10:00:00`. Data nie może być późniejsza niż chwila builda – szablon odfiltrowuje takie artykuły i strona się nie zbuduje.
 
-22. **Zdjęcie hero** – `src/assets/images/blog/<slug>/hero.webp`, 1200 × 675 px (16:9), jakość ok. 90. Hero nie powtarza się w treści artykułu. Nie rysować schematów i nie podstawiać cudzych grafik bez polecenia.
+22. **Zdjęcie hero** – `src/assets/images/blog/<slug>/hero.webp`, 1200 × 675 px (16:9), jakość ok. 90. Hero nie powtarza się w treści artykułu. Kafle poradnika mają proporcje 16:9, więc hero w tym formacie pokazuje się w kaflu w całości; inny format kafel ucina. Po dodaniu artykułu lub podmianie hero, przed commitem: `npm run hero` (opis: `tools/hero/README.md`); `BLAD` poprawić, a wpis w `tools/hero/wyjatki.json` dodawać tylko za zgodą właściciela. Nie rysować schematów i nie podstawiać cudzych grafik bez polecenia.
 
 23. **Slug** = sama fraza problemu, 2–5 słów, bez dzielnicy w mianowniku, bez daty. **Title** 50–60 znaków, **H1** (`heroTitle`) 20–70 znaków.
 
@@ -209,7 +209,7 @@ Polecenie właściciela: „zrób fajne SEO i przydatne dla ludzi”. Wzór wyko
 
 29i. **Kafle na `/realizacje`:** dwa na jedno zlecenie (jednostka zewnętrzna i wewnętrzna), oba prowadzą do artykułu, wstawiane na początku grupy „Zamontowane klimatyzatory” albo „Serwisowane klimatyzatory”. Kafel pionowy 600 × 800, poziomy 800 × 600.
 
-29j. **Po napisaniu:** `artykuly --zapisz` → w `tools/linkowanie/dane/artykuly.json` ustawić `usluga` i `potwierdzone: true` → `status` → `karty --apply` → `git diff --stat` → `npm run build` → kontrole z punktu 11 → `tytuly.cjs sprawdz` → podgląd w Chrome. W podsumowaniu: adres, długości slug/title/H1, lista założeń do potwierdzenia.
+29j. **Po napisaniu:** `artykuly --zapisz` → w `tools/linkowanie/dane/artykuly.json` ustawić `usluga` i `potwierdzone: true` → `status` → `karty --apply` → `git diff --stat` → `npm run build` → kontrole z punktu 11 → `tytuly.cjs sprawdz` → `npm run hero` → podgląd w Chrome. W podsumowaniu: adres, długości slug/title/H1, lista założeń do potwierdzenia.
 
 ## Zasady pisania tekstów
 
