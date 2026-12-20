@@ -1301,7 +1301,7 @@ ${featuresHTML}
 </main>
 
   <footer style="text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px;">
-    <p>&copy; 2024 Gree Partner. Wszelkie prawa zastrzeżone.</p>
+    <p>&copy; 2011 Gree Partner. Wszelkie prawa zastrzeżone.</p>
   </footer>
 
   <!-- SKRYPT ŚNIEGU - Zoptymalizowany, nie blokuje ładowania strony -->
