@@ -1,6 +1,6 @@
 # Kontrola zdjęć hero (od 20.12.2026)
 
-Kafle poradnika (`src/components/PoradnikSection.astro`) mają proporcje 16:9. Zdjęcie hero w formacie 1200 × 675 px wyświetla się w kaflu w całości. Każdy inny format kafel przycina i ucina urządzenie.
+Kafle poradnika (`src/components/PoradnikSection.astro`) mają proporcje 16:9 i pokazują zdjęcie hero zawsze w całości (`object-fit: contain`). Hero w formacie 1200 × 675 px wypełnia kafel. Każdy inny format dostaje po bokach jasnoszare pasy.
 
 ## Komenda (z katalogu projektu)
 
