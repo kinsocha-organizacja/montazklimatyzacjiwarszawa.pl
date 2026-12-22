@@ -145,5 +145,12 @@
     "miejsce": null,
     "zrodlo": "brak miejsca (poradnik ogólny)",
     "potwierdzone": true
+  },
+  "klimatyzator-nad-meblami": {
+    "tytul": "Klimatyzator nad meblami – LG nad półką z wazonami",
+    "usluga": "montaz",
+    "miejsce": "Mokotów",
+    "zrodlo": "kontekst treści: „Zlecenie było [na Mokotowie](/montaz-klimatyzacji-mokotow). Na ścianie wybranej pod klimat…”",
+    "potwierdzone": true
   }
 }
