@@ -1,6 +1,10 @@
 # Kontrola zdjęć hero (od 20.12.2026)
 
-Kafle poradnika (`src/components/PoradnikSection.astro`) mają proporcje 16:9. Zdjęcie hero w formacie 1200 × 675 px wyświetla się w kaflu w całości. Każdy inny format kafel przycina i ucina urządzenie.
+Kafle poradnika (`src/components/PoradnikSection.astro`): 3 pierwsze mają zdjęcie w proporcji 16:9, pozostałe 16:10. Zdjęcie zawsze wypełnia całą szerokość kafla, a kafel przycina je z góry i z dołu albo z boków. Hero 1200 × 675 px mieści się w pierwszym rzędzie w całości.
+
+## Kadr w kaflu
+
+Kafel pokazuje środek zdjęcia. Gdy środek ucina urządzenie (zdjęcie pionowe, ciasny kadr), dopisać we frontmatterze artykułu `heroKadr: 0–100`: 0 = widoczna góra zdjęcia, 50 = środek, 100 = dół. Gdy urządzenie jest w kaflu za małe: `heroZoom: 1–4` powiększa zdjęcie w kaflu, a `heroKadrX: 0–100` przesuwa kadr w poziomie (0 = lewa strona, 100 = prawa). Plik zdjęcia zostaje bez zmian. Przykład: `heroKadr: 44` w `jak-wyglada-montaz-klimatyzacji.mdx`.
 
 ## Komenda (z katalogu projektu)
 

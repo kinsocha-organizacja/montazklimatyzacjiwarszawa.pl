@@ -18,6 +18,13 @@ const articles = slugs
   ? slugs.map((s) => published.find((a) => a.slug === s)).filter((a) => a !== undefined)
   : published.filter(({ data }) => data.category !== exclude);
 
+const kadr = (d: { heroKadr?: number; heroKadrX?: number; heroZoom?: number }) =>
+  [
+    d.heroKadr !== undefined && `--kadr: ${d.heroKadr}%`,
+    d.heroKadrX !== undefined && `--kadr-x: ${d.heroKadrX}%`,
+    d.heroZoom !== undefined && `--zoom: ${d.heroZoom}`,
+  ].filter(Boolean).join("; ") || undefined;
+
 const formatter = new Intl.DateTimeFormat("pl-PL", {
   day: "2-digit",
   month: "long",
@@ -41,10 +48,10 @@ const formatter = new Intl.DateTimeFormat("pl-PL", {
           <meta itemprop="datePublished" content={article.data.pubDate.toISOString()} />
           <meta itemprop="author" content="Proklima — Montaż Klimatyzacji Warszawa" />
 
-          <a href={`/${article.data.category === "Realizacja" ? "realizacje" : "blog"}/${article.slug}`} class="poradnik-card-image">
+          <a href={`/${article.data.category === "Realizacja" ? "realizacje" : "blog"}/${article.slug}`} class="poradnik-card-image" style={kadr(article.data)}>
             <Picture
               loading="lazy"
-              width={400}
+              width={Math.round(400 * (article.data.heroZoom ?? 1))}
               src={article.data.hero}
               alt={article.data.heroAlt}
               formats={["webp", "jpg"]}
@@ -172,19 +179,26 @@ const formatter = new Intl.DateTimeFormat("pl-PL", {
   .poradnik-card-image {
     display: block;
     overflow: hidden;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     background: #f1f5f9;
+  }
+
+  .poradnik-card:nth-child(-n+3) .poradnik-card-image {
+    aspect-ratio: 16 / 9;
   }
 
   .poradnik-card-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: var(--kadr-x, 50%) var(--kadr, 50%);
+    transform-origin: var(--kadr-x, 50%) var(--kadr, 50%);
+    transform: scale(var(--zoom, 1));
     transition: transform 0.5s ease;
   }
 
   .poradnik-card:hover .poradnik-card-image img {
-    transform: scale(1.05);
+    transform: scale(calc(var(--zoom, 1) * 1.05));
   }
 
   .poradnik-card-content {
@@ -288,6 +302,10 @@ const formatter = new Intl.DateTimeFormat("pl-PL", {
     .poradnik-grid {
       grid-template-columns: repeat(2, 1fr);
     }
+
+    .poradnik-card:nth-child(3) .poradnik-card-image {
+      aspect-ratio: 16 / 10;
+    }
   }
 
   @media (max-width: 768px) {
@@ -315,6 +333,10 @@ const formatter = new Intl.DateTimeFormat("pl-PL", {
     .poradnik-grid {
       grid-template-columns: 1fr;
       gap: 20px;
+    }
+
+    .poradnik-card:nth-child(2) .poradnik-card-image {
+      aspect-ratio: 16 / 10;
     }
   }
 </style>
