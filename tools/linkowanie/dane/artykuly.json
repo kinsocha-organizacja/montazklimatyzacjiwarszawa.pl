@@ -152,5 +152,12 @@
     "miejsce": "Mokotów",
     "zrodlo": "kontekst treści: „Zlecenie było [na Mokotowie](/montaz-klimatyzacji-mokotow). Na ścianie wybranej pod klimat…”",
     "potwierdzone": true
+  },
+  "dlugosc-instalacji-klimatyzacji": {
+    "tytul": "Długość instalacji klimatyzacji – minimalna i maksymalna",
+    "usluga": "montaz",
+    "miejsce": null,
+    "zrodlo": "brak miejsca (poradnik ogólny)",
+    "potwierdzone": true
   }
 }
