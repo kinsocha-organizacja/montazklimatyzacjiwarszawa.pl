@@ -169,7 +169,7 @@ W artykułach `/blog/` telefonu NIE wstawiać do H1.
 
 21. **`pubDate`** – losowa, nieokrągła godzina (np. `14:37:22`), nigdy `10:00:00`. Data nie może być późniejsza niż chwila builda – szablon odfiltrowuje takie artykuły i strona się nie zbuduje.
 
-22. **Zdjęcie hero** – `src/assets/images/blog/<slug>/hero.webp`, 1200 × 675 px (16:9), jakość ok. 90. Hero nie powtarza się w treści artykułu. Kafle poradnika mają proporcje 16:9 i pokazują hero zawsze w całości: format 1200 × 675 wypełnia kafel, inny dostaje po bokach jasnoszare pasy (decyzja właściciela 20.12.2026). Jednostka zewnętrzna sfotografowana ciasno nie mieści się w 16:9 – wtedy hero to wycinek 4:3 z całą jednostką i wpis w wyjątkach, nigdy wycinek z kawałkiem urządzenia. Po dodaniu artykułu lub podmianie hero, przed commitem: `npm run hero` (opis: `tools/hero/README.md`); `BLAD` poprawić, a wpis w `tools/hero/wyjatki.json` dodawać tylko za zgodą właściciela. Nie rysować schematów i nie podstawiać cudzych grafik bez polecenia.
+22. **Zdjęcie hero** – `src/assets/images/blog/<slug>/hero.webp`, 1200 × 675 px (16:9), jakość ok. 90. Hero nie powtarza się w treści artykułu. Kafle poradnika mają proporcje 16:9, więc hero w tym formacie pokazuje się w kaflu w całości; inny format kafel ucina. Po dodaniu artykułu lub podmianie hero, przed commitem: `npm run hero` (opis: `tools/hero/README.md`); `BLAD` poprawić, a wpis w `tools/hero/wyjatki.json` dodawać tylko za zgodą właściciela. Nie rysować schematów i nie podstawiać cudzych grafik bez polecenia.
 
 23. **Slug** = sama fraza problemu, 2–5 słów, bez dzielnicy w mianowniku, bez daty. **Title** 50–60 znaków, **H1** (`heroTitle`) 20–70 znaków.
 
