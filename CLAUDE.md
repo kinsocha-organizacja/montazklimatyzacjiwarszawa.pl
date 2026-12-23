@@ -213,7 +213,7 @@ Polecenie właściciela: „zrób fajne SEO i przydatne dla ludzi”. Wzór wyko
 
 ## Zasady pisania tekstów
 
-30. Przed pisaniem JAKIEGOKOLWIEK tekstu (strona, artykuł, FAQ, opinia) przeczytać `C:\Users\lenovo\Documents\Claude\Projects\Pisanie tekstów\memory.md` i hub `C:\Users\lenovo\Documents\Claude\Projects\globalne-reguly-pisania-tekstow.md`. Reguły branżowe z tych plików dotyczą hydrauliki; do klimatyzacji stosować reguły stylu, a faktów technicznych o klimatyzacji nie zmyślać – czego nie ma w notatkach właściciela ani na stronie, o to zapytać.
+30. Przed pisaniem JAKIEGOKOLWIEK tekstu (strona, artykuł, FAQ, opinia) przeczytać `C:\Users\lenovo\montazklimatyzacjiwarszawa.pl\reguly-stylu-klimatyzacja.md` (od 24.12.2026). To skrót reguł stylu z `C:\Users\lenovo\Documents\Claude\Projects\Pisanie tekstów\memory.md` i z hubu `C:\Users\lenovo\Documents\Claude\Projects\globalne-reguly-pisania-tekstow.md`; tych dwóch długich plików w tym projekcie nie czytać, bo ich reguły branżowe dotyczą hydrauliki. Po nowej korekcie stylu od właściciela dopisać ją do skrótu. Faktów technicznych o klimatyzacji nie zmyślać – czego nie ma w notatkach właściciela ani na stronie, o to zapytać.
 31. Bez zwrotów-wypełniaczy („warto pamiętać”, „w dzisiejszych czasach”, „bez wątpienia”); mieszać długość zdań; szyk prosty; body text min. 16 px na mobile.
 32. Bez przedziałów cenowych i kwot, o ile właściciel ich nie poda.
 33. Liczby o firmie (liczba montaży, staż, czas montażu, długość gwarancji, ocena Google) brać z istniejących stron serwisu, nie z pamięci.
