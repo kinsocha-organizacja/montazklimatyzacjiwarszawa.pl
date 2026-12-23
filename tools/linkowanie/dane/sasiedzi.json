@@ -2,9 +2,10 @@
   "montaz-klimatyzacji-mokotow": {
     "cele": [
       "montaz-klimatyzacji-ursynow",
-      "montaz-klimatyzacji-wilanow"
+      "montaz-klimatyzacji-wilanow",
+      "montaz-klimatyzacji-ursus"
     ],
-    "zdanie": "Pracujemy też po sąsiedzku, na południe od Mokotowa: zobacz {a} oraz {b}."
+    "zdanie": "Pracujemy też po sąsiedzku, na południe od Mokotowa: zobacz {a} oraz {b}. Na zachodzie Warszawy wykonujemy {c}."
   },
   "montaz-klimatyzacji-ursynow": {
     "cele": [
@@ -56,5 +57,13 @@
       "montaz-klimatyzacji-rembertow"
     ],
     "zdanie": "Po warszawskiej stronie granicy wykonujemy {a}. Osobne strony mają też {b} i {c}."
+  },
+  "montaz-klimatyzacji-ursus": {
+    "cele": [
+      "montaz-klimatyzacji-mokotow",
+      "montaz-klimatyzacji-ursynow",
+      "montaz-klimatyzacji-wilanow"
+    ],
+    "zdanie": "Osobne strony mają też inne dzielnice po tej samej stronie Wisły: {a}, {b} i {c}."
   }
 }

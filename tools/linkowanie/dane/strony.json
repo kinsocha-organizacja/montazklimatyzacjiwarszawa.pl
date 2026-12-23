@@ -3,7 +3,9 @@
     "usluga": "montaz",
     "miejsce": "Mokotów",
     "anchor": "montaż klimatyzacji na Mokotowie",
-    "preferencje_kart": ["klimatyzator-nad-meblami"]
+    "preferencje_kart": [
+      "klimatyzator-nad-meblami"
+    ]
   },
   "montaz-klimatyzacji-targowek": {
     "usluga": "montaz",
@@ -45,6 +47,12 @@
     "usluga": "montaz",
     "miejsce": "Marki",
     "anchor": "montaż klimatyzacji w Markach",
+    "preferencje_kart": []
+  },
+  "montaz-klimatyzacji-ursus": {
+    "usluga": "montaz",
+    "miejsce": "Ursus",
+    "anchor": "montaż klimatyzacji w Ursusie",
     "preferencje_kart": []
   }
 }

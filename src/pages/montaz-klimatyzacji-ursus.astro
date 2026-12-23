@@ -1,0 +1,246 @@
+---
+import Default from "@layouts/Default.astro";
+import PoradnikSection from "@components/PoradnikSection.astro";
+import opinie from "@data/opinie.json";
+
+const title = "Montaż klimatyzacji Ursus – wycena tel. 888 806 921";
+const description =
+  "Montaż klimatyzacji w Ursusie: urządzone mieszkania w blokach, budynki na nowych osiedlach i domy. Bezpłatna wycena na miejscu. Zadzwoń: 888 806 921.";
+const keywords =
+  "montaż klimatyzacji Ursus, klimatyzacja Ursus, klimatyzacja do mieszkania Ursus, klimatyzator w bloku Ursus, klimatyzacja do domu Ursus";
+const canonical = "https://montazklimatyzacjiwarszawa.pl/montaz-klimatyzacji-ursus";
+
+const faq = [
+  {
+    q: "Jak umówić montaż klimatyzacji w Ursusie?",
+    a: "Zadzwoń pod numer 888 806 921. Zapytamy o metraż pokoju, o ścianę, na której ma wisieć urządzenie, i o miejsce na jednostkę zewnętrzną. Potem zaproponujemy model i termin.",
+  },
+  {
+    q: "Czy instalacja między jednostkami może być bardzo krótka?",
+    a: "Ma swoją długość minimalną. W instrukcjach, które przejrzeliśmy, najczęściej są to 3 m. Gdy jednostki są bliżej siebie, rury układa się dłuższą drogą.",
+  },
+  {
+    q: "Jak wysoko pod sufitem wiesza się klimatyzator?",
+    a: "Rotenso w swoim poradniku podaje co najmniej 15 cm odstępu od sufitu i 12 cm po bokach. Dokładne wartości są w instrukcji montażu danego modelu.",
+  },
+  {
+    q: "Czy jednostka zewnętrzna zajmie cały balkon?",
+    a: "Nie. Zajmuje fragment podłogi przy ścianie albo balustradzie. Wokół niej musi zostać wolne miejsce na przepływ powietrza.",
+  },
+  {
+    q: "Skąd zimą bierze się woda przy jednostce zewnętrznej?",
+    a: "Zimą klimatyzator grzeje i co jakiś czas odszrania wymiennik jednostki zewnętrznej. Ta woda nie może kapać na balkon piętro niżej, dlatego prowadzimy ją do rynny albo do zbiornika.",
+  },
+];
+
+const avgRating = (opinie.reduce((sum, o) => sum + o.ocena, 0) / opinie.length).toFixed(1);
+
+const ratingSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWorkSeries",
+  "name": "Montaż klimatyzacji Ursus",
+  "url": canonical,
+  "description": description,
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": avgRating,
+    "bestRating": "5",
+    "ratingCount": opinie.length,
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faq.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a },
+  })),
+};
+---
+
+<Default
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical={canonical}
+>
+  <Fragment slot="head">
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <link rel="preload" href="/img/balwanek.webp" as="image" />
+  </Fragment>
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ratingSchema)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-circle-small"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Strona główna</a> › <strong>Ursus</strong>
+        </nav>
+        <h1>Montaż klimatyzacji <span>Ursus</span></h1>
+        <p>
+          W Ursusie montujemy klimatyzatory w blokach, w budynkach na nowych osiedlach i w domach. W urządzonym mieszkaniu najwięcej zależy od tego, którędy instalacja wyjdzie na zewnątrz i co po montażu zostanie widać na ścianie. Przy domu trzeba jeszcze ustalić, ile pokoi obejmie instalacja. Urządzenie zakładamy podczas jednej wizyty.
+        </p>
+        <div class="hero-cta-row">
+          <a href="tel:+48888806921" class="cta-primary">Zadzwoń: 888 806 921</a>
+          <a href="/#klimatyzatory" class="cta-outline">Zobacz klimatyzatory</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrapper">
+          <div class="hero-image-inner">
+            <div class="hero-snow">
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+              <div class="hero-snowflake">❆</div>
+              <div class="hero-snowflake">❄</div>
+              <div class="hero-snowflake">❅</div>
+            </div>
+            <img src="/img/balwanek.webp" alt="Montaż klimatyzacji Ursus – Proklima" width="600" height="336" fetchpriority="high" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Urządzone mieszkanie -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Urządzone mieszkanie – co widać na ścianie po montażu</h2>
+      <p>
+        Klimatyzator wisi na metalowej płycie montażowej, przykręconej kołkami do muru. Ścianę naruszają więc otwory pod kołki i przewiert, którym instalacja wychodzi na zewnątrz. Jedno i drugie zostaje za obudową urządzenia.
+      </p>
+      <p>
+        Jeśli jednostka wewnętrzna wisi na ścianie zewnętrznej, w pokoju nie ma koryt. Gdy wisi na innej ścianie, rury idą do ściany zewnętrznej w korytku.
+      </p>
+      <p>
+        Pył zbieramy odkurzaczem przy samym wiertle. Podłogę i meble pod ścianą przykrywamy, zanim zaczniemy wiercić.
+      </p>
+    </div>
+  </section>
+
+  <!-- Trasa rur -->
+  <section class="content-section content-alt">
+    <div class="container">
+      <h2>Trasa rur – ile metrów między jednostkami</h2>
+      <p>
+        Jednostkę wewnętrzną i zewnętrzną łączą dwie miedziane rury. Producent podaje w instrukcji, ile metrów mogą mieć najwięcej. W instrukcjach klimatyzatorów ściennych, które przejrzeliśmy, jest to od 15 do 25 m, zależnie od modelu i mocy.
+      </p>
+      <p>
+        Długość liczy się po całej trasie, z łukami i zejściami po ścianie. Dlatego miejsce jednostki zewnętrznej wybieramy razem z trasą rur. Jeśli trasa wychodzi dłuższa od limitu, przenosimy jednostkę zewnętrzną bliżej albo dobieramy model, który dopuszcza dłuższą instalację.
+      </p>
+      <p>
+        Osobny limit dotyczy różnicy wysokości. Decyduje wtedy, gdy jednostka zewnętrzna stoi na dachu albo przy gruncie, a wewnętrzna jest kilka kondygnacji dalej.
+      </p>
+    </div>
+  </section>
+
+  <!-- Jednostka zewnętrzna i zgoda -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Gdzie stanie jednostka zewnętrzna i kto wydaje zgodę</h2>
+      <p>
+        Na balkonie jednostka stoi na uchwytach podłogowych z gumowymi podkładkami, żeby drgania sprężarki nie przechodziły na płytę balkonu. Ściana zewnętrzna jest częścią wspólną budynku, więc otwór i koryto na elewacji wymagają zgody.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="icon">1</div>
+          <h3>Blok spółdzielni</h3>
+          <p>Jednostka trafia na balkon albo na elewację. Zgodę wydaje spółdzielnia, a wniosek przygotowujemy za właściciela mieszkania.</p>
+        </div>
+        <div class="info-box">
+          <div class="icon">2</div>
+          <h3>Budynek wspólnoty</h3>
+          <p>Decyduje wspólnota. Jeśli regulamin wskazuje miejsce na jednostki zewnętrzne, trzymamy się tego miejsca.</p>
+        </div>
+        <div class="info-box">
+          <div class="icon">3</div>
+          <h3>Dom</h3>
+          <p>Na własnej działce właściciel decyduje sam. Jednostkę stawiamy na gruncie przy budynku, 20–30 cm nad ziemią.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dom -->
+  <section class="content-section content-alt">
+    <div class="container">
+      <h2>Dom – kilka pokoi i jedna jednostka zewnętrzna</h2>
+      <p>
+        W domu z piętrem klimatyzator z parteru nie schłodzi sypialni na górze, bo chłodne powietrze opada. Każdy pokój zamykany drzwiami dostaje własną jednostkę wewnętrzną. System multi-split łączy do pięciu takich jednostek z jedną zewnętrzną.
+      </p>
+      <p>
+        W wykończonym domu rury prowadzimy przez ścianę zewnętrzną i dalej po elewacji, w korytach dobranych do koloru ściany.
+      </p>
+    </div>
+  </section>
+
+  <!-- Okolica -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Dojazd i części Ursusa, w których montujemy</h2>
+      <p>
+        Jeździmy do bloków na Niedźwiadku, do budynków na Skoroszach i Szamotach oraz do domów w Gołąbkach i Czechowicach.
+      </p>
+      <p>
+        <strong>Zadzwoń: 888 806 921</strong> i umów montaż klimatyzacji w Ursusie. Dojazd jest wliczony w cenę montażu.
+      </p>
+
+      <!-- nearby-links -->
+      <p>
+        Osobne strony mają też inne dzielnice po tej samej stronie Wisły: <a href="/montaz-klimatyzacji-mokotow">montaż klimatyzacji na Mokotowie</a>, <a href="/montaz-klimatyzacji-ursynow">montaż klimatyzacji na Ursynowie</a> i <a href="/montaz-klimatyzacji-wilanow">montaż klimatyzacji w Wilanowie</a>.
+      </p>
+    </div>
+  </section>
+
+  <PoradnikSection slugs={["klimatyzator-rotenso-tapeta","klimatyzacja-osobny-obwod","klimatyzacja-wielka-plyta-mokotow-stegny"]} />
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Najczęstsze pytania – montaż klimatyzacji Ursus</h2>
+
+      {faq.map((f) => (
+        <div class="faq-item">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA Bottom -->
+  <section class="cta-bottom">
+    <div class="container">
+      <h2>Bezpłatna wycena montażu w Ursusie</h2>
+      <p>Obejrzymy mieszkanie albo dom, wskażemy trasę rur i miejsce na obie jednostki.</p>
+      <a href="tel:+48888806921" class="btn-white">888 806 921</a>
+    </div>
+  </section>
+
+</Default>
