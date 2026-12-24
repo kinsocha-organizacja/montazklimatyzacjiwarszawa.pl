@@ -159,5 +159,12 @@
     "miejsce": null,
     "zrodlo": "brak miejsca (poradnik ogólny)",
     "potwierdzone": true
+  },
+  "klimatyzator-bez-pilota": {
+    "tytul": "Jak włączyć klimatyzator bez pilota – Mitsubishi Electric",
+    "usluga": "montaz",
+    "miejsce": "Praga Południe",
+    "zrodlo": "kontekst treści: „Wisi nad drzwiami pokoju na Pradze-Południe, pod samym sufitem.”",
+    "potwierdzone": true
   }
 }
