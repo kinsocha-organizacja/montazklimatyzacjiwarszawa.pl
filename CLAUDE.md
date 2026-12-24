@@ -219,6 +219,20 @@ Polecenie właściciela: „zrób fajne SEO i przydatne dla ludzi”. Wzór wyko
 33. Liczby o firmie (liczba montaży, staż, czas montażu, długość gwarancji, ocena Google) brać z istniejących stron serwisu, nie z pamięci.
 34. Bez emoji w nowych treściach, chyba że właściciel o nie poprosi.
 
+## Czas montażu – jedna liczba w całym serwisie (od 24.12.2026)
+
+35. **Czas montażu pisać wyłącznie jako „zwykle 5–6 godzin”** (warianty gramatyczne: „montaż trwa zwykle 5–6 godzin”, „Zwykle 5–6 godzin, podczas jednej wizyty”). Dotyczy treści, FAQ w HTML i w JSON-LD, opisów meta, kafli i artykułów. Nie wracać do „4–8 h”, „3–5 godzin” ani „5–7 godzin”. Źródło: opinie w wizytówce Google sprawdzone 24.12.2026 – z 35 opinii trzy podają czas: 5 godzin, ok. 5 godzin i ok. 6 godzin. Wyjątek od liczby wolno opisać słowami bez drugiej liczby („przy gotowym szachcie bywa krótszy”, „w bloku z wielkiej płyty bywa dłuższy”).
+36. **Nie zmieniać**: opinii klientów (`src/data/opinie.json` i opinie inline – to głos klienta), czasu innych czynności (próżnia, przegląd, zużycie prądu).
+37. **Kontrola przed oddaniem strony**: `grep -rnE "4-8|4–8|4 do 8|3–5 godzin|5–7 godzin" src public/*.html` → 0 wyników poza `src/data/opinie.json` i plikami `.svg`.
+38. **Jak ustalić liczbę ponownie** (gdy przybędzie opinii): otworzyć wizytówkę w Mapach Google w Chrome, zakładka „Opinie”, przewinąć do końca listy, rozwinąć „Więcej” i wyszukać w tekstach „godzin”, „h”, „dzień”. Liczbę zmieniać tylko na polecenie właściciela i wtedy we wszystkich miejscach naraz.
+
+## Wizytówka Google firmy (sprawdzone 24.12.2026)
+
+- Nazwa w Mapach Google: „Montaż serwis klimatyzacji”, kategoria „Instalacja klimatyzacji”, ocena 5,0 z 35 opinii, telefon 888 806 921.
+- Link do udostępniania: `https://share.google/eH4ViAkyeel1TZkxd`; link do wystawienia opinii: `https://g.page/r/CVYU5ej9YLANEBM/review` (ten sam profil).
+- Identyfikator do osadzenia mapy z profilem firmy: `cid=986394962044458070` (adres: `https://www.google.com/maps?cid=986394962044458070&z=14&hl=pl&output=embed`); `kgmid=/g/11yv1qj1p1`.
+- Wzorzec „wizytówka z mapą na końcu podstrony lokalnej” pochodzi z projektu udraznianiekanalizacji.eu (opis: `C:\Users\lenovo\.claude\projects\c--Users-lenovo-udraznianiekanalizacji-eu\memory\project_WAZNE_wzorzec_do_powielania_wizytowka_i_sekcja_domowe_udraznianie.md`). W tym projekcie NIE jest wdrożony (stan 24.12.2026); wdrażać dopiero na polecenie właściciela, po ustaleniu, na których stronach i z którymi elementami.
+
 ## Linkowanie wewnętrzne
 
 - Na każdej podstronie lokalnej jedno zdanie z linkami do 3 najbliższych dzielnic lub miast, które mają własną podstronę (anchor odmieniony, np. „montaż klimatyzacji na Targówku”). Zdanie na każdej stronie inne.
