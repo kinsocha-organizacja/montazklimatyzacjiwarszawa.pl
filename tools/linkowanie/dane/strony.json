@@ -54,5 +54,11 @@
     "miejsce": "Ursus",
     "anchor": "montaż klimatyzacji w Ursusie",
     "preferencje_kart": []
+  },
+  "montaz-klimatyzacji-praga-poludnie": {
+    "usluga": "montaz",
+    "miejsce": "Praga Południe",
+    "anchor": "montaż klimatyzacji na Pradze-Południe",
+    "preferencje_kart": []
   }
 }

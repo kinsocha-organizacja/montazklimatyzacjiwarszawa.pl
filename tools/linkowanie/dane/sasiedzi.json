@@ -17,9 +17,10 @@
   "montaz-klimatyzacji-rembertow": {
     "cele": [
       "montaz-klimatyzacji-wesola",
-      "montaz-klimatyzacji-targowek"
+      "montaz-klimatyzacji-targowek",
+      "montaz-klimatyzacji-praga-poludnie"
     ],
-    "zdanie": "W sąsiednich dzielnicach wykonujemy {a} oraz {b}."
+    "zdanie": "W sąsiednich dzielnicach wykonujemy {a}, {b} oraz {c}."
   },
   "montaz-klimatyzacji-wesola": {
     "cele": [
@@ -44,9 +45,9 @@
   },
   "montaz-klimatyzacji-praga-polnoc": {
     "cele": [
+      "montaz-klimatyzacji-praga-poludnie",
       "montaz-klimatyzacji-targowek",
-      "montaz-klimatyzacji-rembertow",
-      "montaz-klimatyzacji-mokotow"
+      "montaz-klimatyzacji-rembertow"
     ],
     "zdanie": "Po sąsiedzku wykonujemy {a}. Osobne strony mają też {b} i {c}."
   },
@@ -65,5 +66,13 @@
       "montaz-klimatyzacji-wilanow"
     ],
     "zdanie": "Osobne strony mają też inne dzielnice po tej samej stronie Wisły: {a}, {b} i {c}."
+  },
+  "montaz-klimatyzacji-praga-poludnie": {
+    "cele": [
+      "montaz-klimatyzacji-praga-polnoc",
+      "montaz-klimatyzacji-targowek",
+      "montaz-klimatyzacji-rembertow"
+    ],
+    "zdanie": "Na północ stąd wykonujemy {a} oraz {b}, a na wschód {c}."
   }
 }
