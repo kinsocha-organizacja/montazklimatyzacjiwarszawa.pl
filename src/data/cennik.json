@@ -1,0 +1,45 @@
+{
+  "montaz": [
+    { "usluga": "Montaż klimatyzacji 2,5 kW", "cena": "2000 zł" },
+    { "usluga": "Montaż klimatyzacji 3,5 kW", "cena": "2000 zł" },
+    { "usluga": "Montaż klimatyzacji 5 kW", "cena": "2200 zł" },
+    { "usluga": "Montaż klimatyzacji 7 kW", "cena": "2500 zł" },
+    { "usluga": "Montaż multisplit 2+1", "cena": "3500 zł" },
+    { "usluga": "Montaż multisplit 3+1", "cena": "5000 zł" },
+    { "usluga": "Montaż multisplit 4+1", "cena": "6500 zł" },
+    { "usluga": "Montaż multisplit 5+1", "cena": "8000 zł" },
+    { "usluga": "Montaż klimatyzatora kasetonowego", "cena": "2800 zł" },
+    { "usluga": "Montaż klimatyzatora kanałowego", "cena": "od 3500 zł" },
+    { "usluga": "Montaż klimatyzatora przypodłogowego", "cena": "2500 zł" },
+    { "usluga": "Montaż na gotowej instalacji", "cena": "1300 zł" }
+  ],
+  "dodatkowe": [
+    { "usluga": "Dodatkowy metr instalacji chłodniczej", "cena": "200 zł" },
+    { "usluga": "Dodatkowy metr instalacji elektrycznej", "cena": "50 zł" },
+    { "usluga": "Odprowadzenie skroplin – 1 mb", "cena": "60 zł" },
+    { "usluga": "Pompka skroplin z montażem", "cena": "650 zł" },
+    { "usluga": "Syfon skroplin z montażem", "cena": "300 zł" },
+    { "usluga": "Montaż korytka maskującego – 1 mb", "cena": "60 zł" },
+    { "usluga": "Bruzdowanie w cegle – 1 mb", "cena": "150 zł" },
+    { "usluga": "Bruzdowanie w betonie – 1 mb", "cena": "250 zł" },
+    { "usluga": "Bruzdowanie w żelbecie – 1 mb", "cena": "350 zł" },
+    { "usluga": "Dopłata za montaż dwuetapowy", "cena": "500 zł" },
+    { "usluga": "Demontaż klimatyzacji", "cena": "600 zł" }
+  ],
+  "serwis": [
+    { "usluga": "Przegląd klimatyzacji", "cena": "350 zł" },
+    { "usluga": "Czyszczenie i odgrzybianie klimatyzacji", "cena": "450 zł" },
+    { "usluga": "Udrażnianie odpływu skroplin", "cena": "350 zł" },
+    { "usluga": "Diagnostyka awarii", "cena": "350 zł" },
+    { "usluga": "Lokalizacja nieszczelności", "cena": "450 zł" },
+    { "usluga": "Próba szczelności azotem", "cena": "450 zł" },
+    { "usluga": "Roboczogodzina serwisanta", "cena": "300 zł" }
+  ],
+  "uwagi": [
+    "Wszystkie ceny w cenniku są cenami netto.",
+    "Minimalna wartość zlecenia – 350 zł.",
+    "Montaż urządzenia zakupionego przez klienta – dopłata 500 zł.",
+    "Standardowy montaż obejmuje do 3 metrów instalacji.",
+    "Prace na wysokości wyceniane indywidualnie."
+  ]
+}

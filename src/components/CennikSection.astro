@@ -1,0 +1,192 @@
+---
+import cennik from "../data/cennik.json";
+
+const tabele = [
+  { id: "cennik-montaz", tytul: "Montaż klimatyzacji – ceny netto", wiersze: cennik.montaz },
+  { id: "cennik-dodatkowe", tytul: "Prace dodatkowe – ceny netto", wiersze: cennik.dodatkowe },
+  { id: "cennik-serwis", tytul: "Serwis klimatyzacji – ceny netto", wiersze: cennik.serwis },
+];
+---
+
+<section class="cennik-section" id="cennik">
+  <div class="container">
+    <div class="cennik-frame">
+      <div class="section-header">
+        <span class="section-badge">Cennik</span>
+        <h2 class="section-title">Cennik montażu klimatyzacji w Warszawie</h2>
+        <p class="section-desc">
+          Montaż klimatyzacji o mocy 2,5 lub 3,5 kW kosztuje 2000 zł netto. Standardowy montaż obejmuje do 3 metrów instalacji, a dłuższą trasę i bruzdowanie liczymy według tabeli prac dodatkowych.
+        </p>
+      </div>
+
+      <div class="cennik-grid">
+        {tabele.map((t) => (
+          <div class="cennik-card">
+            <h3 class="cennik-card-title" id={t.id}>{t.tytul}</h3>
+            <table class="cennik-table" aria-labelledby={t.id}>
+              <thead>
+                <tr>
+                  <th scope="col">Usługa</th>
+                  <th scope="col">Cena</th>
+                </tr>
+              </thead>
+              <tbody>
+                {t.wiersze.map((w) => (
+                  <tr>
+                    <td>{w.usluga}</td>
+                    <td>{w.cena}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+
+        <div class="cennik-card cennik-card--uwagi">
+          <h3 class="cennik-card-title">Zasady wyceny</h3>
+          <ul class="cennik-uwagi">
+            {cennik.uwagi.map((u) => <li>{u}</li>)}
+          </ul>
+          <p class="cennik-cta">
+            <strong>Zadzwoń: <a href="tel:+48888806921">888 806 921</a></strong> – podamy cenę montażu dla Twojego mieszkania lub domu.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cennik-section {
+    padding: 80px 24px;
+    background: #ffffff;
+    scroll-margin-top: 80px;
+  }
+
+  .cennik-frame {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #f8fbff 0%, #f4f8fd 100%);
+    border-radius: 5px;
+    padding: 50px 40px;
+    border: 1px solid rgba(37, 99, 235, 0.05);
+    box-shadow: var(--shadow);
+  }
+
+  .cennik-section .section-header {
+    margin-bottom: 40px;
+  }
+
+  .cennik-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .cennik-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 5px;
+    padding: 24px 24px 12px;
+  }
+
+  .cennik-card--uwagi {
+    padding-bottom: 24px;
+    background: #eff6ff;
+  }
+
+  .cennik-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.25;
+    margin: 0 0 14px;
+  }
+
+  .cennik-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+
+  .cennik-table th {
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 8px 0;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .cennik-table td {
+    padding: 11px 0;
+    color: var(--text);
+    line-height: 1.4;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cennik-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .cennik-table th:last-child,
+  .cennik-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+    padding-left: 16px;
+  }
+
+  .cennik-table td:last-child {
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .cennik-uwagi {
+    margin: 0 0 18px;
+    padding-left: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .cennik-uwagi li {
+    margin-bottom: 8px;
+  }
+
+  .cennik-cta {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .cennik-cta a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  @media (max-width: 860px) {
+    .cennik-section {
+      padding: 60px 16px;
+    }
+
+    .cennik-frame {
+      padding: 36px 16px;
+    }
+
+    .cennik-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cennik-card {
+      padding: 20px 16px 8px;
+    }
+
+    .cennik-card--uwagi {
+      padding-bottom: 20px;
+    }
+  }
+</style>
