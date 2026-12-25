@@ -1,0 +1,38 @@
+---
+interface Props {
+  fraza: string;
+  etykieta: string;
+  mapa: string;
+  obszar: string;
+  dopisek?: string;
+  typ?: "AdministrativeArea" | "City";
+  zakres: string;
+  alt?: boolean;
+}
+const { fraza, etykieta, mapa, obszar, dopisek = "", typ = "AdministrativeArea", zakres, alt = false } = Astro.props;
+const q = encodeURIComponent(mapa);
+---
+
+<section class:list={["content-section", "wizytowka", { "content-alt": alt }]} aria-label={`${etykieta} – wizytówka`} itemscope itemtype="https://schema.org/Service">
+  <div class="container">
+    <h2 itemprop="name">{fraza}</h2>
+    <iframe
+      class="wizytowka__mapa"
+      title={`${obszar} – obszar dojazdu`}
+      src={`https://www.google.com/maps?q=${q}&z=13&hl=pl&output=embed`}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen=""
+    ></iframe>
+    <p class="wizytowka__akcje">
+      <a class="wizytowka__tel" href="tel:+48888806921" aria-label="Zadzwoń pod numer 888 806 921">Zadzwoń 888&nbsp;806&nbsp;921</a>
+      <a href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noopener noreferrer">Otwórz w Mapach Google</a>
+    </p>
+    <dl class="wizytowka__dane">
+      <dt>Obszar dojazdu</dt>
+      <dd itemprop="areaServed" itemscope itemtype={`https://schema.org/${typ}`}><span itemprop="name">{obszar}</span>{dopisek}</dd>
+      <dt>Zakres usług</dt>
+      <dd itemprop="description">{zakres}</dd>
+    </dl>
+  </div>
+</section>

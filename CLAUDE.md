@@ -31,6 +31,8 @@ Reguły przeniesione z projektu udraznianiekanalizacji.eu i dostosowane do temat
 
 3. **Navbar** – link w menu „Dzielnice” w `src/components/Navbar.astro`, potem `node scripts/sync-navbar.cjs` (aktualizuje strony `.html` w `public/`). Od razu, bez czekania na pytanie.
 
+3a. **Wizytówka z mapą** – komponent `<Wizytowka … />` przed `<PoradnikSection … />` (opis w sekcji „Wizytówka Google firmy”).
+
 4. **Lista dzielnic** – strona zbiorcza `/klimatyzacja-warszawa` została usunięta 10.12.2026 (celowała w tę samą frazę co strona główna; adres przekierowuje 301 na `/`, reguła 0w w `public/.htaccess`). Nie linkować do niej i nie odtwarzać jej bez polecenia; nowa podstrona dostaje link tylko w navbarze.
 
 5. **FAQ** – sekcja `<h2>` z pytaniami o temat i miejsce strony, min. 4–5 pytań w formie ze wzoru (`<div class="faq-item">` z pytaniem w `<h3>`), PRZED końcowym CTA. Pytania i odpowiedzi trzymać w tablicy `faq` we frontmatterze i z niej generować zarówno HTML, jak i JSON-LD (wzór: `src/pages/montaz-klimatyzacji-ursynow.astro`). Pytania unikalne dla danej strony.
@@ -231,7 +233,8 @@ Polecenie właściciela: „zrób fajne SEO i przydatne dla ludzi”. Wzór wyko
 - Nazwa w Mapach Google: „Montaż serwis klimatyzacji”, kategoria „Instalacja klimatyzacji”, ocena 5,0 z 35 opinii, telefon 888 806 921.
 - Link do udostępniania: `https://share.google/eH4ViAkyeel1TZkxd`; link do wystawienia opinii: `https://g.page/r/CVYU5ej9YLANEBM/review` (ten sam profil).
 - Identyfikator do osadzenia mapy z profilem firmy: `cid=986394962044458070` (adres: `https://www.google.com/maps?cid=986394962044458070&z=14&hl=pl&output=embed`); `kgmid=/g/11yv1qj1p1`.
-- Wzorzec „wizytówka z mapą na końcu podstrony lokalnej” pochodzi z projektu udraznianiekanalizacji.eu (opis: `C:\Users\lenovo\.claude\projects\c--Users-lenovo-udraznianiekanalizacji-eu\memory\project_WAZNE_wzorzec_do_powielania_wizytowka_i_sekcja_domowe_udraznianie.md`). W tym projekcie NIE jest wdrożony (stan 24.12.2026); wdrażać dopiero na polecenie właściciela, po ustaleniu, na których stronach i z którymi elementami.
+- **Wizytówka z mapą – obowiązkowa na KAŻDEJ podstronie lokalnej (wdrożona 25.12.2026 na 10 stronach).** Komponent `src/components/Wizytowka.astro`, style `.wizytowka__*` w `public/css/style-index.css`. Wstawiać tuż PRZED `<PoradnikSection … />`: `<Wizytowka fraza="Montaż klimatyzacji [Miejsce]" etykieta="[anchor odmieniony z dużej litery]" mapa="[Miejsce], Warszawa, Polska" obszar="[Miejsce]" zakres="[jedno zdanie]" alt />`. Dla miasta: `mapa="[Miasto], mazowieckie, Polska" dopisek=", woj. mazowieckie" typ="City"`. Zasady: H2 = fraza w mianowniku; w polu „Obszar dojazdu” dzielnica bez słowa „Warszawa”; zdanie „Zakres usług” na każdej stronie inne, zgodne z treścią tej strony, bez słów usługi serwisowej (reguła 8a) i bez innych dzielnic; prop `alt` daje tło `content-alt` (dodawać, gdy poprzednia sekcja ma zwykłe tło); mapa ładuje się leniwie (`loading="lazy"`). Wzór pochodzi z projektu udraznianiekanalizacji.eu (opis: `C:\Users\lenovo\.claude\projects\c--Users-lenovo-udraznianiekanalizacji-eu\memory\project_WAZNE_wzorzec_do_powielania_wizytowka_i_sekcja_domowe_udraznianie.md`); wiersz „serviceType” pominięty, bo właściciel kazał go usunąć w ostatnim wariancie.
+- Z tego samego wzorca NIE wdrożono (stan 25.12.2026): sekcji H2 „domowe sposoby nic nie dają?” (odpowiednik dla klimatyzacji wymagałby przeciwstawiania urządzeń, czego zabrania `reguly-stylu-klimatyzacja.md`, i faktów od właściciela) oraz sekcji H2 z pytań Google ze zdjęciem (potrzebne zdjęcia dla każdej strony). Robić na polecenie.
 
 ## Linkowanie wewnętrzne
 

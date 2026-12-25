@@ -1,6 +1,7 @@
 ---
 import Default from "@layouts/Default.astro";
 import PoradnikSection from "@components/PoradnikSection.astro";
+import Wizytowka from "@components/Wizytowka.astro";
 import opinie from "@data/opinie.json";
 
 const title = "Montaż klimatyzacji Wilanów – wycena tel. 888 806 921";
@@ -217,6 +218,8 @@ const faqSchema = {
       </p>
     </div>
   </section>
+
+  <Wizytowka fraza="Montaż klimatyzacji Wilanów" etykieta="Montaż klimatyzacji w Wilanowie" mapa="Wilanów, Warszawa, Polska" obszar="Wilanów" zakres="Montujemy klimatyzatory w mieszkaniach wspólnot i w domach, z doborem mocy do dużych okien." alt />
 
   <PoradnikSection slugs={["klimatyzator-pod-sufitem","jak-wyglada-montaz-klimatyzacji","jednostka-zewnetrzna-pod-zadaszeniem"]} />
 

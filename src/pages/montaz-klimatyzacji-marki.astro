@@ -1,6 +1,7 @@
 ---
 import Default from "@layouts/Default.astro";
 import PoradnikSection from "@components/PoradnikSection.astro";
+import Wizytowka from "@components/Wizytowka.astro";
 import opinie from "@data/opinie.json";
 
 const title = "Montaż klimatyzacji Marki – wycena tel. 888 806 921";
@@ -214,6 +215,8 @@ const faqSchema = {
       </p>
     </div>
   </section>
+
+  <Wizytowka fraza="Montaż klimatyzacji Marki" etykieta="Montaż klimatyzacji w Markach" mapa="Marki, mazowieckie, Polska" obszar="Marki" dopisek=", woj. mazowieckie" typ="City" zakres="Montujemy klimatyzatory w szeregowcach, bliźniakach, domach i w mieszkaniach na nowych osiedlach." alt />
 
   <PoradnikSection slugs={["klimatyzator-miedzy-oknami","jednostka-zewnetrzna-pod-zadaszeniem","klimatyzacja-osobny-obwod"]} />
 
